@@ -202,7 +202,7 @@
   }
   .hero .lead{min-width:240px;flex:1}
   .hero h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
-  .hero p{margin:5px 0 0;font-size:12.8px;color:var(--muted);max-width:62ch;line-height:1.65;word-break:keep-all}
+  .hero p{margin:5px 0 0;font-size:12.8px;color:var(--muted);max-width:70ch;line-height:1.65;word-break:keep-all}
   .hero p b{color:#cfc6ff;font-weight:700}
   .stats{display:flex;gap:8px;flex-wrap:wrap}
   .stat{
@@ -641,9 +641,9 @@
       <p>클로드와 작업한 대화 <b>27개</b>에서 뽑은 재사용 스킬이에요. 각 카드의 <b>AI 프롬프트</b>를 복사해 다음 대화에 붙여 넣으면 같은 시행착오를 건너뛸 수 있어요. ★로 즐겨찾기, <b>SKILL.md</b>로 바로 내려받기.</p>
     </div>
     <div class="stats">
-      <div class="stat"><b id="heroSkills">47</b><span>스킬</span></div>
-      <div class="stat"><b id="heroCats">6</b><span>카테고리</span></div>
-      <div class="stat"><b id="heroChats">27</b><span>원본 대화</span></div>
+      <div class="stat"><b id="heroSkillStat">47</b><span>스킬</span></div>
+      <div class="stat"><b id="heroCatStat">6</b><span>카테고리</span></div>
+      <div class="stat"><b id="heroChatStat">27</b><span>원본 대화</span></div>
     </div>
   </section>
 
@@ -944,7 +944,7 @@
     $("#chips").innerHTML = html;
     $("#statTotal").textContent = c.total;
     $("#statFav").textContent = "★ " + favs.size;
-    $("#heroSkills").textContent = c.total;
+    $("#heroSkillStat").textContent = c.total;
     $("#tabNSkills").textContent = c.total;
     var htc = $("#heroTitleCount");
     if(htc) htc.textContent = c.total;
@@ -1826,7 +1826,7 @@
         meta: { generatedAt: data.generatedAt, source: data.source, totalChats: data.totalChats }
       };
       if(BASE.skills.length){
-        $("#heroChats").textContent = data.totalChats || BASE.meta.totalChats || "27";
+        $("#heroChatStat").textContent = data.totalChats || BASE.meta.totalChats || "27";
         BASE.categories.forEach(function(c){ if(CATS.indexOf(c) === -1) CATS.push(c); });
         $("#loadInfo").textContent = "스킬 " + BASE.skills.length + " · 화풍 " + BASE_STYLES.styles.length;
         renderChips(); renderTags(); render();
