@@ -543,6 +543,11 @@
 (function(){
   "use strict";
 
+  /* 런타임 오류 관측용 (비어 있으면 정상) */
+  window.__AI_ATELIER_ERRORS__ = [];
+  window.addEventListener("error", function(e){ window.__AI_ATELIER_ERRORS__.push(String(e.message || e.type)); });
+  window.addEventListener("unhandledrejection", function(e){ window.__AI_ATELIER_ERRORS__.push("promise: " + String(e.reason)); });
+
   var LS_FAV = "aiAtelier.favs.v1";
   var LS_CUSTOM = "aiAtelier.customSkills.v1";
   var CATS = ["탬퍼몽키","크롤링·자동화","웹앱·UI","GitHub·배포","옵시디언·노션","Windows·CLI"];
@@ -696,8 +701,6 @@
         '<span class="dot" style="background:' + catDot(cat) + '"></span>' + esc(cat) + ' <span class="n">' + n + "</span></button>";
     });
     $("#chips").innerHTML = html;
-    var extra = Object.keys(c.byCat).filter(function(k){ return CATS.indexOf(k) === -1; });
-    extra.forEach(function(cat){ /* 알 수 없는 카테고리는 칩 목록에 추가 */ });
     $("#statTotal").textContent = c.total;
     $("#statFav").textContent = "★ " + favs.size;
     $("#heroSkills").textContent = c.total;
@@ -1012,23 +1015,28 @@
         : (Array.isArray(data.customSkills) ? data.customSkills
         : (Array.isArray(data.skills) ? data.skills : null));
       if(!incoming){ toast("불러올 스킬 목록이 없어요", true); return; }
-      var known = {};
-      allSkills().forEach(function(s){ known[s.id] = true; });
-      var added = 0;
+      var baseIds = {};
+      BASE.skills.forEach(function(s){ baseIds[s.id] = true; });
+      var added = 0, updated = 0;
       incoming.forEach(function(raw){
         if(!raw || !raw.title) return;
         var s = normalizeSkill(raw);
-        if(!s.id || known[s.id]) s.id = "custom-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
         s.custom = true;
-        known[s.id] = true;
-        customs.push(s);
-        added++;
+        if(!s.id) s.id = "custom-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
+        if(baseIds[s.id]) return;              /* 내장 스킬은 그대로 둔다 */
+        var idx = -1;
+        for(var i = 0; i < customs.length; i++){ if(customs[i].id === s.id){ idx = i; break; } }
+        if(idx >= 0){ customs[idx] = s; updated++; }   /* 같은 id는 덮어쓰기(중복 방지) */
+        else { customs.push(s); added++; }
       });
       var favList = Array.isArray(data.favorites) ? data.favorites : [];
       favList.forEach(function(id){ if(typeof id === "string") favs.add(id); });
       saveCustoms(); saveFavs();
       renderChips(); renderTags(); render();
-      toast(added ? "스킬 " + added + "개를 불러왔어요" : "새로 추가할 스킬이 없어요", !added);
+      var msg = [];
+      if(added) msg.push("추가 " + added);
+      if(updated) msg.push("갱신 " + updated);
+      toast(msg.length ? "스킬 " + msg.join(" · ") + "개를 불러왔어요" : "새로 반영할 스킬이 없어요", !msg.length);
     };
     reader.onerror = function(){ toast("파일을 읽지 못했어요", true); };
     reader.readAsText(file);
