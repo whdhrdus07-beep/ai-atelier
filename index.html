@@ -176,8 +176,8 @@
     padding:16px 0 18px;margin-bottom:2px;
   }
   .hero .lead{min-width:240px;flex:1}
-  .hero h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em}
-  .hero p{margin:5px 0 0;font-size:12.8px;color:var(--muted);max-width:62ch;line-height:1.65}
+  .hero h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+  .hero p{margin:5px 0 0;font-size:12.8px;color:var(--muted);max-width:62ch;line-height:1.65;word-break:keep-all}
   .hero p b{color:#cfc6ff;font-weight:700}
   .stats{display:flex;gap:8px;flex-wrap:wrap}
   .stat{
@@ -466,7 +466,7 @@
         </div>
         <button class="btn" id="btnFav" aria-pressed="false" title="즐겨찾기만 보기" aria-label="즐겨찾기만 보기">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.8 1.1-5.9L3.5 9.8l5.9-.8z"/></svg>
-          <span class="btn--label">★ 즐겨찾기</span>
+          <span class="btn--label">즐겨찾기</span>
         </button>
         <button class="btn" id="btnExport" title="내 스킬·즐겨찾기를 JSON으로 백업" aria-label="JSON 백업">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.2 12 14.7l4.5-4.5"/><path d="M4.5 17.5v2.2h15v-2.2"/></svg>
@@ -500,7 +500,7 @@
 
   <section class="hero">
     <div class="lead">
-      <h2>실전에서 막혔던 지점을 규칙으로 바꿔 둔 스킬 47개</h2>
+      <h2>실전에서 막혔던 지점을 규칙으로 바꿔 둔 스킬 <span id="heroTitleCount">47</span>개</h2>
       <p>클로드와 작업한 대화 <b>27개</b>에서 뽑은 재사용 스킬이에요. 각 카드의 <b>AI 프롬프트</b>를 복사해 다음 대화에 붙여 넣으면 같은 시행착오를 건너뛸 수 있어요. ★로 즐겨찾기, <b>SKILL.md</b>로 바로 내려받기.</p>
     </div>
     <div class="stats">
@@ -704,6 +704,8 @@
     $("#statTotal").textContent = c.total;
     $("#statFav").textContent = "★ " + favs.size;
     $("#heroSkills").textContent = c.total;
+    var htc = $("#heroTitleCount");
+    if(htc) htc.textContent = c.total;
   }
 
   function tagCounts(){
