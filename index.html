@@ -60,7 +60,7 @@
   .wrap{position:relative; z-index:1; max-width:1240px; margin:0 auto; padding:0 20px 72px}
 
   /* ---------- 패밀리 사이트 (상단) ---------- */
-  .famwrap{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:14px 0 0}
+  .famwrap{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:14px 20px 0}
   .famrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .famrow .ft{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted-2);margin-right:3px}
   .famrow a{
@@ -76,7 +76,7 @@
   /* ---------- 헤더 ---------- */
   .top{
     position:sticky; top:0; z-index:40; box-sizing:border-box;
-    width:100vw; margin-left:calc(50% - 50vw); padding:10px 20px 0;
+    width:100%; padding:10px 20px 0;
     background:linear-gradient(180deg, rgba(10,10,15,.96) 40%, rgba(10,10,15,.84) 82%, rgba(10,10,15,0));
     backdrop-filter:blur(14px) saturate(140%);
     -webkit-backdrop-filter:blur(14px) saturate(140%);
@@ -502,7 +502,7 @@
 
   @media (max-width:760px){
     .wrap{padding:0 14px 56px}
-    .famwrap{padding:10px 0 0}
+    .famwrap{padding:10px 14px 0}
     .top{padding:8px 14px 0}
     .brand p{display:none}
     .famrow{gap:5px}
@@ -546,8 +546,7 @@
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="famwrap">
+<div class="famwrap">
     <nav class="famrow" aria-label="패밀리 사이트">
       <span class="ft">FAMILY</span>
       <a href="https://whdhrdus07-beep.github.io/free-hub/"><span class="e">🎁</span>무료 허브</a>
@@ -635,6 +634,7 @@
     </div>
   </header>
 
+  <div class="wrap">
   <section class="hero" id="heroSkills">
     <div class="lead">
       <h2>실전에서 막혔던 지점을 규칙으로 바꿔 둔 스킬 <span id="heroTitleCount">47</span>개</h2>
