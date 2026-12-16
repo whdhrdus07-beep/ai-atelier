@@ -329,6 +329,68 @@
   .skeleton i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8d7bff;margin-right:6px;animation:pulse 1.2s infinite}
   @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
 
+  /* ---------- 자동화 파이프라인 ---------- */
+  .pgrid{display:flex;flex-direction:column;gap:18px}
+  .phead{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px 18px;border-radius:var(--radius);border:1px solid var(--line-soft);
+    background:linear-gradient(178deg, rgba(25,25,38,.96), rgba(16,16,24,.98));
+    box-shadow:var(--shadow);
+  }
+  .phead-info{display:flex;flex-direction:column;gap:4px;min-width:240px;flex:1}
+  .phead-title{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800;margin:0;color:var(--text)}
+  .phead-sub{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
+  .phead-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pflow{display:flex;flex-direction:column;gap:0}
+  .pstage{
+    position:relative;border:1px solid var(--line-soft);border-radius:var(--radius);
+    background:linear-gradient(178deg, rgba(22,22,33,.95), rgba(15,15,22,.98));
+    padding:16px 18px;display:flex;flex-direction:column;gap:12px;
+  }
+  .pconn{
+    display:flex;align-items:center;justify-content:center;height:24px;position:relative;
+  }
+  .pconn::before{content:"";width:2px;height:100%;background:linear-gradient(180deg, rgba(157,139,255,.45), rgba(157,139,255,.15))}
+  .pconn span{
+    position:absolute;font-size:11px;font-weight:700;color:#b8abff;background:#13131e;
+    border:1px solid rgba(157,139,255,.28);border-radius:999px;padding:1px 8px;line-height:1.3;
+  }
+  .pstage-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .pstage-step{
+    display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;color:var(--text);
+  }
+  .pstage-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:24px;height:24px;border-radius:8px;font-family:var(--mono);font-size:11.5px;font-weight:800;
+    background:rgba(157,139,255,.16);color:#c7bcff;border:1px solid rgba(157,139,255,.32);
+  }
+  .pstage-desc{font-size:12.5px;color:var(--muted);margin:3px 0 0 32px;line-height:1.45}
+  .pstage-count{font-family:var(--mono);font-size:11px;color:var(--muted-2);padding:3px 9px;border-radius:999px;border:1px solid var(--line-soft);background:rgba(255,255,255,.03)}
+  .pnodes{display:grid;gap:10px;grid-template-columns:repeat(auto-fill, minmax(290px,1fr))}
+  .pnode{
+    border:1px solid var(--line-soft);border-radius:12px;padding:12px 13px;
+    background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:8px;
+    transition:border-color .18s, background .18s;
+  }
+  .pnode:hover{border-color:rgba(157,139,255,.35);background:rgba(255,255,255,.04)}
+  .pnode-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pnode-title{font-size:13.2px;font-weight:700;color:var(--text);margin:0;line-height:1.35}
+  .pnode-no{font-family:var(--mono);font-size:10.5px;color:#b9acff;flex-shrink:0}
+  .pnode-pain{
+    font-size:11.8px;line-height:1.45;color:#ffd0b0;
+    background:rgba(244,168,107,.08);border:1px solid rgba(244,168,107,.2);
+    border-radius:8px;padding:7px 9px;
+  }
+  .pnode-pain b{color:#f4a86b;font-size:10.5px;display:block;margin-bottom:2px}
+  .pnode-sol{
+    font-size:11.8px;line-height:1.45;color:#bdf5e3;
+    background:rgba(111,227,194,.07);border:1px solid rgba(111,227,194,.18);
+    border-radius:8px;padding:7px 9px;
+  }
+  .pnode-sol b{color:#6fe3c2;font-size:10.5px;display:block;margin-bottom:2px}
+  .pnode-foot{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:2px}
+  .pnode-foot .act{padding:5px 9px;font-size:11.2px}
+
   /* ---------- 화풍 도감 ---------- */
   .sgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill, minmax(340px,1fr));align-items:start}
   .scard{
@@ -604,6 +666,9 @@
       <button class="tab" role="tab" id="tabSkills" aria-selected="true" aria-controls="panelSkills">
         <span class="e" aria-hidden="true">🧠</span>AI 스킬<span class="n" id="tabNSkills">0</span>
       </button>
+      <button class="tab" role="tab" id="tabPipelines" aria-selected="false" aria-controls="panelPipelines">
+        <span class="e" aria-hidden="true">🔁</span>파이프라인<span class="n" id="tabNPipelines">0</span>
+      </button>
       <button class="tab" role="tab" id="tabStyles" aria-selected="false" aria-controls="panelStyles">
         <span class="e" aria-hidden="true">🎨</span>화풍 도감<span class="n" id="tabNStyles">0</span>
       </button>
@@ -621,6 +686,15 @@
         <span class="ft">TAG</span>
         <div class="tagchips" id="tagChips" role="group" aria-label="태그 필터"></div>
         <button class="tgmore" id="tagMore" aria-expanded="false">＋ 태그 더보기</button>
+      </div>
+    </div>
+
+    <div id="panelPipelines" hidden>
+      <div class="bar">
+        <div class="chips" id="pipeChips" role="group" aria-label="사이트 파이프라인 선택"></div>
+        <div class="meta">
+          <span><b id="statPipeStages">0</b>단계 · <b id="statPipeSkills">0</b>스킬</span>
+        </div>
       </div>
     </div>
 
@@ -648,6 +722,18 @@
     </div>
   </section>
 
+  <section class="hero" id="heroPipelines" hidden>
+    <div class="lead">
+      <h2>사이트 하나를 자동화할 때 거친 스킬과 시행착오 파이프라인</h2>
+      <p>위에서 사이트를 고르면 <b>로그인 → 탐색 → 수집 → 저장·배포</b> 순서대로 어떤 점에서 막혔고(⚠️) 어떤 스킬로 뚫었는지(✅) 한눈에 보여요. <b>전체 파이프라인 프롬프트 복사</b>로 한 번에 붙여 넣을 수도 있어요.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="heroPipeCount">7</b><span>사이트</span></div>
+      <div class="stat"><b id="heroPipeStageTotal">18</b><span>단계</span></div>
+      <div class="stat"><b id="heroPipeSkillTotal">47</b><span>연결 스킬</span></div>
+    </div>
+  </section>
+
   <section class="hero" id="heroStyles" hidden>
     <div class="lead">
       <h2>이미지로 고르고 프롬프트로 바로 쓰는 화풍 <span id="heroStyleCount">14</span>종</h2>
@@ -662,6 +748,9 @@
 
   <main class="grid" id="grid" aria-live="polite">
     <div class="skeleton"><i></i>스킬 데이터를 불러오는 중…</div>
+  </main>
+  <main class="pgrid" id="pgrid" aria-live="polite" hidden>
+    <div class="skeleton"><i></i>파이프라인 데이터를 불러오는 중…</div>
   </main>
   <main class="sgrid" id="sgrid" aria-live="polite" hidden>
     <div class="skeleton"><i></i>화풍 데이터를 불러오는 중…</div>
@@ -716,14 +805,16 @@
 
   var BASE = { skills: [], categories: CATS.slice(), meta: {} };
   var BASE_STYLES = { styles: [], categories: STYLE_CATS.slice(), meta: {} };
+  var PIPELINES = [];
   var favs = new Set();
   var customs = [];
   var styleFavs = new Set();
   var customStyles = [];
-  var state = { tab: "skills", q: "", cat: "all", tag: null, favOnly: false, allTags: false, scat: "all" };
+  var state = { tab: "skills", q: "", cat: "all", tag: null, favOnly: false, allTags: false, scat: "all", pipe: "tumblbug" };
 
   var $ = function(sel){ return document.querySelector(sel); };
   var grid = $("#grid");
+  var pgrid = $("#pgrid");
   var sgrid = $("#sgrid");
   var qEl = $("#q");
   var toastEl = $("#toast");
@@ -1546,33 +1637,169 @@
   }
 
   /* ── 탭 전환 ── */
+  function fetchPipelines(){
+    return fetch("./data/pipelines.json", { cache: "no-store" })
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .catch(function(){ return { pipelines: [] }; });
+  }
+
+  function skillIndexMap(){
+    var m = new Map();
+    allSkills().forEach(function(s, i){ m.set(s.id, { skill: s, idx: i }); });
+    return m;
+  }
+
+  function renderPipeChips(){
+    var totalStages = 0, totalSkills = 0;
+    var html = PIPELINES.map(function(p){
+      var sc = (p.stages || []).reduce(function(acc, st){ return acc + (st.skills || []).length; }, 0);
+      totalStages += (p.stages || []).length;
+      totalSkills += sc;
+      return '<button class="chip" data-pipe="' + esc(p.id) + '" aria-pressed="' + (state.pipe === p.id) + '">' +
+        '<span class="dot" style="background:' + esc(p.color || "#9d8bff") + '"></span>' +
+        esc(p.emoji || "🔁") + " " + esc(p.name) + ' <span class="n">' + sc + "</span></button>";
+    }).join("");
+    $("#pipeChips").innerHTML = html;
+    $("#tabNPipelines").textContent = PIPELINES.length;
+    $("#heroPipeCount").textContent = PIPELINES.length;
+    $("#heroPipeStageTotal").textContent = totalStages;
+    $("#heroPipeSkillTotal").textContent = totalSkills;
+  }
+
+  function pipelinePrompt(p){
+    var map = skillIndexMap();
+    var lines = ["[" + p.name + " 자동화 파이프라인 규칙]"];
+    if(p.summary) lines.push(p.summary);
+    (p.stages || []).forEach(function(st){
+      lines.push("", "## " + st.step + "단계. " + st.title + (st.desc ? " — " + st.desc : ""));
+      (st.skills || []).forEach(function(sid){
+        var hit = map.get(sid);
+        if(!hit) return;
+        var s = hit.skill;
+        lines.push("- [" + s.title + "]");
+        if(s.painPoint) lines.push("  · 시행착오: " + s.painPoint);
+        if(s.solution) lines.push("  · 해결: " + s.solution);
+      });
+    });
+    return lines.join("\n");
+  }
+
+  function renderPipelines(){
+    if(!PIPELINES.length){
+      pgrid.innerHTML = '<div class="empty"><strong>파이프라인 데이터가 아직 없어요</strong>data/pipelines.json 파일을 확인해 주세요.</div>';
+      return;
+    }
+    var p = PIPELINES.find(function(x){ return x.id === state.pipe; }) || PIPELINES[0];
+    state.pipe = p.id;
+    var map = skillIndexMap();
+    var q = state.q.toLowerCase();
+    var stages = p.stages || [];
+    var totalStageSkills = 0;
+    var flowHTML = "";
+    var shownStages = 0;
+
+    stages.forEach(function(st){
+      var nodes = [];
+      (st.skills || []).forEach(function(sid){
+        var hit = map.get(sid);
+        if(!hit) return;
+        var s = hit.skill;
+        if(q){
+          var hay = [p.name, st.title, st.desc, s.title, s.painPoint, s.solution, (s.tags || []).join(" ")].join(" ").toLowerCase();
+          if(hay.indexOf(q) === -1) return;
+        }
+        nodes.push({ s: s, idx: hit.idx });
+      });
+      if(q && !nodes.length) return;
+      totalStageSkills += nodes.length;
+      if(shownStages > 0){
+        flowHTML += '<div class="pconn" aria-hidden="true"><span>↓ 다음 단계</span></div>';
+      }
+      shownStages++;
+      flowHTML += '<section class="pstage">' +
+        '<div class="pstage-top">' +
+          '<div>' +
+            '<div class="pstage-step"><span class="pstage-num">' + st.step + '</span><span>' + esc(st.title) + '</span></div>' +
+            (st.desc ? '<p class="pstage-desc">' + esc(st.desc) + '</p>' : "") +
+          '</div>' +
+          '<span class="pstage-count">스킬 ' + nodes.length + '개</span>' +
+        '</div>' +
+        '<div class="pnodes">' +
+          nodes.map(function(n){
+            var s = n.s;
+            return '<article class="pnode">' +
+              '<div class="pnode-top">' +
+                '<h4 class="pnode-title">' + esc(s.title) + '</h4>' +
+                '<span class="pnode-no">#' + pad2(n.idx + 1) + '</span>' +
+              '</div>' +
+              '<div class="pnode-pain"><b>⚠️ 시행착오</b>' + esc(s.painPoint || "—") + '</div>' +
+              '<div class="pnode-sol"><b>✅ 해결 스킬</b>' + esc(s.solution || "—") + '</div>' +
+              '<div class="pnode-foot">' +
+                '<button class="act act--copy" data-pcopy="' + esc(s.id) + '">📋 프롬프트</button>' +
+                '<button class="act act--open" data-popen="' + esc(s.id) + '">자세히</button>' +
+              '</div>' +
+            '</article>';
+          }).join("") +
+        '</div>' +
+      '</section>';
+    });
+
+    $("#statPipeStages").textContent = shownStages;
+    $("#statPipeSkills").textContent = totalStageSkills;
+
+    var headHTML = '<div class="phead">' +
+      '<div class="phead-info">' +
+        '<h3 class="phead-title"><span>' + esc(p.emoji || "🔁") + '</span><span>' + esc(p.name) + ' 파이프라인</span></h3>' +
+        '<p class="phead-sub">' + esc(p.summary || "") + '</p>' +
+      '</div>' +
+      '<div class="phead-meta">' +
+        '<button class="btn btn--primary" data-pipe-copy="' + esc(p.id) + '">📋 이 사이트 전체 프롬프트 복사</button>' +
+      '</div>' +
+    '</div>';
+
+    if(!shownStages){
+      flowHTML = '<div class="empty"><strong>검색 조건에 맞는 단계가 없어요</strong>검색어를 지우고 다시 확인해 보세요.</div>';
+    }
+    pgrid.innerHTML = headHTML + '<div class="pflow">' + flowHTML + '</div>';
+  }
+
   function switchTab(tab){
-    state.tab = tab === "styles" ? "styles" : "skills";
+    state.tab = (tab === "styles" || tab === "pipelines") ? tab : "skills";
+    var isSkills = state.tab === "skills";
+    var isPipes = state.tab === "pipelines";
     var isStyles = state.tab === "styles";
-    $("#tabSkills").setAttribute("aria-selected", String(!isStyles));
+    $("#tabSkills").setAttribute("aria-selected", String(isSkills));
+    $("#tabPipelines").setAttribute("aria-selected", String(isPipes));
     $("#tabStyles").setAttribute("aria-selected", String(isStyles));
-    $("#panelSkills").hidden = isStyles;
+    $("#panelSkills").hidden = !isSkills;
+    $("#panelPipelines").hidden = !isPipes;
     $("#panelStyles").hidden = !isStyles;
-    $("#heroSkills").hidden = isStyles;
+    $("#heroSkills").hidden = !isSkills;
+    $("#heroPipelines").hidden = !isPipes;
     $("#heroStyles").hidden = !isStyles;
-    grid.hidden = isStyles;
+    grid.hidden = !isSkills;
+    pgrid.hidden = !isPipes;
     sgrid.hidden = !isStyles;
     $("#btnAddLabel").textContent = isStyles ? "새 화풍" : "새 스킬";
     $("#footNote").textContent = isStyles
       ? "새로 추가한 화풍과 ★는 이 브라우저(localStorage)에 저장돼요 · 백업으로 내보내기"
       : "새로 추가한 스킬과 ★는 이 브라우저(localStorage)에 저장돼요 · 백업으로 내보내기";
-    qEl.placeholder = isStyles ? "화풍 이름·분위기·용도·프롬프트 검색" : "제목·목표·해결법·태그·프롬프트 검색";
+    qEl.placeholder = isStyles ? "화풍 이름·분위기·용도·프롬프트 검색" : (isPipes ? "파이프라인 단계·스킬·시행착오 검색" : "제목·목표·해결법·태그·프롬프트 검색");
     /* 즐겨찾기 보기는 탭마다 초기화 */
     state.favOnly = false;
     $("#btnFav").setAttribute("aria-pressed", "false");
-    if(isStyles) renderStyles(); else render();
+    if(isStyles) renderStyles();
+    else if(isPipes) renderPipelines();
+    else render();
     document.body.dataset.tab = state.tab;
   }
 
   /* ── 이벤트 ── */
   qEl.addEventListener("input", function(){
     state.q = qEl.value.trim();
-    if(state.tab === "styles") renderStyles(); else render();
+    if(state.tab === "styles") renderStyles();
+    else if(state.tab === "pipelines") renderPipelines();
+    else render();
   });
 
   $("#chips").addEventListener("click", function(ev){
@@ -1580,6 +1807,13 @@
     if(!b) return;
     state.cat = b.getAttribute("data-cat") || "all";
     renderChips(); render();
+  });
+
+  $("#pipeChips").addEventListener("click", function(ev){
+    var b = ev.target.closest(".chip");
+    if(!b) return;
+    state.pipe = b.getAttribute("data-pipe") || "tumblbug";
+    renderPipeChips(); renderPipelines();
   });
 
   $("#styleChips").addEventListener("click", function(ev){
@@ -1614,12 +1848,53 @@
   $("#btnAdd").addEventListener("click", function(){ if(state.tab === "styles") openAddStyle(); else openAdd(); });
 
   $("#tabSkills").addEventListener("click", function(){ switchTab("skills"); });
+  $("#tabPipelines").addEventListener("click", function(){ switchTab("pipelines"); });
   $("#tabStyles").addEventListener("click", function(){ switchTab("styles"); });
   $("#tabSkills").addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight"){ e.preventDefault(); switchTab("pipelines"); $("#tabPipelines").focus(); }
+  });
+  $("#tabPipelines").addEventListener("keydown", function(e){
+    if(e.key === "ArrowLeft"){ e.preventDefault(); switchTab("skills"); $("#tabSkills").focus(); }
     if(e.key === "ArrowRight"){ e.preventDefault(); switchTab("styles"); $("#tabStyles").focus(); }
   });
   $("#tabStyles").addEventListener("keydown", function(e){
-    if(e.key === "ArrowLeft"){ e.preventDefault(); switchTab("skills"); $("#tabSkills").focus(); }
+    if(e.key === "ArrowLeft"){ e.preventDefault(); switchTab("pipelines"); $("#tabPipelines").focus(); }
+  });
+
+  pgrid.addEventListener("click", function(ev){
+    var t = ev.target.closest("button");
+    if(!t) return;
+    if(t.hasAttribute("data-pipe-copy")){
+      var pid = t.getAttribute("data-pipe-copy");
+      var p = PIPELINES.find(function(x){ return x.id === pid; });
+      if(!p) return;
+      copyText(pipelinePrompt(p)).then(function(ok){
+        toast(ok ? p.name + " 전체 파이프라인 프롬프트를 복사했어요" : "복사가 막혔어요", !ok);
+      });
+      return;
+    }
+    if(t.hasAttribute("data-pcopy")){
+      var cs = byId(t.getAttribute("data-pcopy"));
+      if(!cs) return;
+      copyText(cs.aiPrompt || "").then(function(ok){
+        if(ok){
+          t.classList.add("done");
+          t.textContent = "✓ 복사됨";
+          setTimeout(function(){ t.classList.remove("done"); t.textContent = "📋 프롬프트"; }, 1600);
+          toast("프롬프트를 복사했어요 · AI 대화에 붙여넣기");
+        }else{
+          toast("복사가 막혔어요 · 자세히에서 직접 선택해 주세요", true);
+        }
+      });
+      return;
+    }
+    if(t.hasAttribute("data-popen")){
+      var os = byId(t.getAttribute("data-popen"));
+      if(!os) return;
+      var idx = allSkills().findIndex(function(x){ return x.id === os.id; });
+      openDetail(os, idx >= 0 ? idx : 0);
+      return;
+    }
   });
 
   grid.addEventListener("click", function(ev){
@@ -1850,6 +2125,12 @@
       }
       $("#loadInfo").textContent = "스킬 " + BASE.skills.length + " · 화풍 " + BASE_STYLES.styles.length;
       return "styles:" + BASE_STYLES.styles.length;
+    }),
+    fetchPipelines().then(function(data){
+      PIPELINES = Array.isArray(data.pipelines) ? data.pipelines : [];
+      renderPipeChips();
+      renderPipelines();
+      return "pipelines:" + PIPELINES.length;
     })
   ]).then(function(results){
     window.AI_ATELIER_READY = {
@@ -1861,6 +2142,8 @@
       customStyles: customStyles.length
     };
     $("#loadInfo").textContent = "스킬 " + allSkills().length + " · 화풍 " + allStyles().length;
+    renderPipeChips();
+    renderPipelines();
   }).catch(function(err){
     console.error("[AI Atelier] 데이터 로드 실패", err);
     $("#loadInfo").textContent = "데이터 로드 실패";

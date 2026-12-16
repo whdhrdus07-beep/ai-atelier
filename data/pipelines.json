@@ -1,0 +1,233 @@
+{
+  "pipelines": [
+    {
+      "id": "tumblbug",
+      "name": "텀블벅 자동화",
+      "emoji": "🟣",
+      "color": "#a78bfa",
+      "summary": "로그인 유지부터 프로필·후기·창작자 소식 수집, 옵시디언 저장, 공유용 이미지 생성까지 텀블벅 전체 자동화 흐름",
+      "stages": [
+        {
+          "step": 1,
+          "title": "로그인·세션 유지",
+          "desc": "자동완성·전화번호·OAuth 폴백으로 세션을 안정적으로 붙잡기",
+          "skills": [
+            "autocomplete-human-click",
+            "login-fallback-chain"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "목록·탭 탐색 제어",
+          "desc": "페이지네이션 3상태와 빈 목록 오판을 막고 없는 탭에서 기다리지 않기",
+          "skills": [
+            "pagination-three-state",
+            "empty-is-not-end",
+            "missing-tab-guard"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "프로필·소식·후기 수집",
+          "desc": "백그라운드 탭 핸드셰이크, SPA 중복 방지, 뱃지/준비상태 검수",
+          "skills": [
+            "bg-tab-storage-handshake",
+            "sandbox-pointevent-view",
+            "hidden-tab-pause",
+            "spa-list-to-detail-dup",
+            "badge-climb-capture",
+            "readiness-count-check",
+            "diagnostic-report-batch"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "파일 저장·재시도·이미지 출력",
+          "desc": "파일명 정리, 잠금/재시도 백오프, 모바일 저장 가능한 이미지 생성",
+          "skills": [
+            "assemble-then-save",
+            "save-retry-backoff",
+            "file-lock-sequential-write",
+            "filename-sanitize",
+            "canvas-to-img-save"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "naver-blog",
+      "name": "네이버 블로그",
+      "emoji": "🟢",
+      "color": "#34d399",
+      "summary": "iframe 본문·카테고리 크롤링부터 스마트에디터 서식 유지·가로 이미지 배치까지",
+      "stages": [
+        {
+          "step": 1,
+          "title": "iframe 구조 실측 & 선택자",
+          "desc": "추측 대신 실측 스냅샷 버튼으로 mainFrame 내부 선택자 확정",
+          "skills": [
+            "snapshot-debug-button",
+            "naver-blog-iframe-selector"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "스마트에디터 붙여넣기 & 이미지 배치",
+          "desc": "서식 깨짐을 막고 여러 이미지를 가로 flex 행으로 깔끔히 배치",
+          "skills": [
+            "naver-editor-paste",
+            "flex-image-row"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "postype",
+      "name": "포스타입 아카이빙",
+      "emoji": "🩵",
+      "color": "#38bdf8",
+      "summary": "시리즈 글과 이미지를 파일명·용량·포맷 손상 없이 통째로 백업하는 탬퍼몽키 파이프라인",
+      "stages": [
+        {
+          "step": 1,
+          "title": "시리즈 모드 분기 & 파일명 안전 절단",
+          "desc": "이어 저장/덮어쓰기 분리 + 한글 255바이트 한계 내 안전 절단",
+          "skills": [
+            "series-resave-overwrite",
+            "filename-byte-limit"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "이미지 용량 예산 & 매직넘버 판별",
+          "desc": "장당·총량 예산 초과 시 리사이즈하고 매직바이트로 GIF 깨짐 방지",
+          "skills": [
+            "image-size-budget",
+            "image-magic-bytes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free-hub-sites",
+      "name": "무료 리소스 · CF · 디자인번들",
+      "emoji": "🟠",
+      "color": "#fb923c",
+      "summary": "Creative Fabrica·DesignBundles·무료정보 허브 수집과 AI용 스냅샷 자동화",
+      "stages": [
+        {
+          "step": 1,
+          "title": "지연 렌더 크롤링 & 구조 파악",
+          "desc": "서버 크롤러 한계는 브라우저·스크롤 유도·구조 복사 버튼으로 돌파",
+          "skills": [
+            "client-render-crawl-limit",
+            "lazy-render-scroll-retry",
+            "structure-copy-button"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "SPA 플로팅 UI & 스냅샷·로그",
+          "desc": "사라지지 않는 top-layer 버튼, AI용 스냅샷, 로그 버퍼 메뉴",
+          "skills": [
+            "floating-button-top-layer",
+            "page-snapshot-for-ai",
+            "log-buffer-menu"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "수집·전송 스크립트 분리",
+          "desc": "수집(hub-*)과 전송을 분리해 변경·재실행이 꼬이지 않게 설계",
+          "skills": [
+            "sender-separation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clipper-youtube",
+      "name": "유튜브 · 웹클리퍼 · 옵시디언",
+      "emoji": "🔴",
+      "color": "#f87171",
+      "summary": "유튜브 SPA 댓글 수집과 브런치·노션 웹클리퍼, 옵시디언 마크다운 보존",
+      "stages": [
+        {
+          "step": 1,
+          "title": "SPA 메타 지연 & 클리퍼 필터",
+          "desc": "유튜브 제목/메타 지연 갱신 방지 + 웹클리퍼 정규식·충실도 보정",
+          "skills": [
+            "spa-meta-stale-title",
+            "web-clipper-md-fidelity",
+            "clipper-template-regex"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "옵시디언 제목·콜아웃 접기 정리",
+          "desc": "제목 레벨 접기 범위와 콜아웃 문법을 정확히 맞춰 가독성 유지",
+          "skills": [
+            "obsidian-heading-fold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webtool-deploy",
+      "name": "리뷰 웹툴 · 포트폴리오 배포",
+      "emoji": "🟡",
+      "color": "#facc15",
+      "summary": "단일 HTML 툴 제작부터 랜덤 템플릿, 공개 URL 배포, GitHub 업로드까지",
+      "stages": [
+        {
+          "step": 1,
+          "title": "단일 HTML 설계 & 문장 조합",
+          "desc": "플랫폼별 톤 분기와 AI 없는 재료 풀 조합, 워터마크 CSS 보정",
+          "skills": [
+            "review-tool-single-html",
+            "template-randomization",
+            "css-watermark-opacity"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "딥링크 · 정적 배포 · GitHub 푸시",
+          "desc": "iframe 딥링크 차단 회피, 공개 URL 확보, PowerShell 푸시와 파일 전달",
+          "skills": [
+            "deep-link-iframe-blocked",
+            "static-deploy-routes",
+            "powershell-git-push",
+            "local-path-unreachable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-local",
+      "name": "Windows 로컬 · STT 자동화",
+      "emoji": "⚙️",
+      "color": "#94a3b8",
+      "summary": "로컬 음성인식 웹앱, 부팅 자동 실행 .bat, 네트워크 드라이브 대기, Everything 검색",
+      "stages": [
+        {
+          "step": 1,
+          "title": "로컬 앱 & 부팅 자동 실행",
+          "desc": "Streamlit+faster-whisper 구성, CP949 인코딩·드라이브 마운트 지연 해결",
+          "skills": [
+            "local-stt-app",
+            "powershell-startup-bat",
+            "drive-mount-delay"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "초고속 로컬 파일 탐색",
+          "desc": "Everything 검색 문법(wfn·dupe·parent)으로 파일 즉시 찾기",
+          "skills": [
+            "everything-search"
+          ]
+        }
+      ]
+    }
+  ]
+}
