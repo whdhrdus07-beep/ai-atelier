@@ -802,7 +802,7 @@
   var LS_CUSTOM = "aiAtelier.customSkills.v1";
   var LS_SFAV = "aiAtelier.styleFavs.v1";
   var LS_SCUSTOM = "aiAtelier.customStyles.v1";
-  var CATS = ["탬퍼몽키","크롤링·자동화","웹앱·UI","GitHub·배포","옵시디언·노션","Windows·CLI"];
+  var CATS = ["탬퍼몽키","크롤링·자동화","웹앱·UI","GitHub·배포","옵시디언·노션","Windows·CLI","글쓰기·번역"];
   var STYLE_CATS = ["3D·실사","2D·웹툰","일러스트","레트로·픽셀","그래픽·포스터"];
 
   var BASE = { skills: [], categories: CATS.slice(), meta: {} };
@@ -853,7 +853,7 @@
     toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
   }
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
-  function catDot(cat){ return "#" + ({"탬퍼몽키":"f4a86b","웹앱·UI":"7cc4ff","옵시디언·노션":"c3b8f8","Windows·CLI":"6fe3c2","크롤링·자동화":"ff9fce","GitHub·배포":"a6e08b"}[cat] || "9d8bff"); }
+  function catDot(cat){ return "#" + ({"탬퍼몽키":"f4a86b","웹앱·UI":"7cc4ff","옵시디언·노션":"c3b8f8","Windows·CLI":"6fe3c2","크롤링·자동화":"ff9fce","GitHub·배포":"a6e08b","글쓰기·번역":"e8b07c"}[cat] || "9d8bff"); }
   function styleDot(cat){ return "#" + ({"3D·실사":"7cc4ff","2D·웹툰":"ff9fce","일러스트":"c3b8f8","레트로·픽셀":"6fe3c2","그래픽·포스터":"f4a86b"}[cat] || "9d8bff"); }
 
   /* ── 데이터 로드: fetch → 실패 시 data/*.js 폴백 ── */
