@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b0b10" />
 <title>AI Atelier · AI 스킬 아틀리에 + 화풍 도감</title>
-<meta name="description" content="AI Atelier — 클로드 대화 27개에서 뽑은 47개의 AI 스킬과, 예시 이미지·분위기 태그·복붙용 영문 프롬프트로 정리한 화풍 도감." />
+<meta name="description" content="AI Atelier — 클로드 대화 52개에서 뽑은 88개의 AI 스킬과, 예시 이미지·분위기 태그·복붙용 영문 프롬프트로 정리한 화풍 도감." />
 <style>
   :root{
     color-scheme: dark;
@@ -713,13 +713,13 @@
   <div class="wrap">
   <section class="hero" id="heroSkills">
     <div class="lead">
-      <h2>실전에서 막혔던 지점을 규칙으로 바꿔 둔 스킬 <span id="heroTitleCount">47</span>개</h2>
-      <p>클로드와 작업한 대화 <b>27개</b>에서 뽑은 재사용 스킬이에요. 각 카드의 <b>AI 프롬프트</b>를 복사해 다음 대화에 붙여 넣으면 같은 시행착오를 건너뛸 수 있어요. ★로 즐겨찾기, <b>SKILL.md</b>로 바로 내려받기.</p>
+      <h2>실전에서 막혔던 지점을 규칙으로 바꿔 둔 스킬 <span id="heroTitleCount">88</span>개</h2>
+      <p>클로드 두 계정에서 작업한 대화 <b>52개</b>에서 뽑은 재사용 스킬이에요. 각 카드의 <b>AI 프롬프트</b>를 복사해 다음 대화에 붙여 넣으면 같은 시행착오를 건너뛸 수 있어요. ★로 즐겨찾기, <b>SKILL.md</b>로 바로 내려받기.</p>
     </div>
     <div class="stats">
-      <div class="stat"><b id="heroSkillStat">47</b><span>스킬</span></div>
-      <div class="stat"><b id="heroCatStat">6</b><span>카테고리</span></div>
-      <div class="stat"><b id="heroChatStat">27</b><span>원본 대화</span></div>
+      <div class="stat"><b id="heroSkillStat">88</b><span>스킬</span></div>
+      <div class="stat"><b id="heroCatStat">7</b><span>카테고리</span></div>
+      <div class="stat"><b id="heroChatStat">52</b><span>원본 대화</span></div>
     </div>
   </section>
 
@@ -729,9 +729,9 @@
       <p>위에서 사이트를 고르면 <b>로그인 → 탐색 → 수집 → 저장·배포</b> 순서대로 어떤 점에서 막혔고(⚠️) 어떤 스킬로 뚫었는지(✅) 한눈에 보여요. <b>전체 파이프라인 프롬프트 복사</b>로 한 번에 붙여 넣을 수도 있어요.</p>
     </div>
     <div class="stats">
-      <div class="stat"><b id="heroPipeCount">7</b><span>사이트</span></div>
-      <div class="stat"><b id="heroPipeStageTotal">18</b><span>단계</span></div>
-      <div class="stat"><b id="heroPipeSkillTotal">47</b><span>연결 스킬</span></div>
+      <div class="stat"><b id="heroPipeCount">12</b><span>사이트</span></div>
+      <div class="stat"><b id="heroPipeStageTotal">35</b><span>단계</span></div>
+      <div class="stat"><b id="heroPipeSkillTotal">81</b><span>연결 스킬</span></div>
     </div>
   </section>
 
@@ -1042,6 +1042,8 @@
     $("#tabNSkills").textContent = c.total;
     var htc = $("#heroTitleCount");
     if(htc) htc.textContent = c.total;
+    var hcc = $("#heroCatStat");
+    if(hcc) hcc.textContent = CATS.length;
   }
 
   function renderStyleChips(){
