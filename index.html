@@ -606,6 +606,22 @@
   }
 </style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27><rect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27#7c6cff%27/><text x=%2750%25%27 y=%2754%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%2738%27>🧠</text></svg>">
+<!-- HWANI_OWNER_GUARD_CSS -->
+<style>
+/* ===== 화니 본인 전용 · 포트폴리오 링크 (기본 숨김 / 본인 모드에서만 표시) ===== */
+[data-owner-only]{display:none !important}
+html.hwani-owner [data-owner-only]{display:inline-flex !important}
+#hwaniOwnerToast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);z-index:2147483000;max-width:calc(100vw - 32px);
+  padding:9px 15px;border-radius:999px;background:rgba(18,20,28,.95);color:#fff;border:1px solid rgba(255,255,255,.16);
+  font:600 12.5px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  letter-spacing:.2px;text-align:center;box-shadow:0 14px 34px -14px rgba(0,0,0,.75);
+  opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
+}
+#hwaniOwnerToast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#hwaniOwnerToast{transition:none}}
+</style>
+<!-- /HWANI_OWNER_GUARD_CSS -->
 </head>
 <body>
 <div class="famwrap">
@@ -617,6 +633,7 @@
       <a class="on" href="./" aria-current="page"><span class="e">🧠</span>AI 아틀리에</a>
       <a href="https://whdhrdus07-beep.github.io/beauty-atelier/"><span class="e">💄</span>뷰티 아틀리에</a>
       <a class="fam-link" href="https://whdhrdus07-beep.github.io/font-atelier/">🔤 폰트 아틀리에</a>
+      <a data-owner-only hidden href="https://hwani-portfolio.vercel.app"><span class="e">💼</span>포트폴리오</a>
       <a href="https://blog.naver.com/whdhrdus07" target="_blank" rel="noopener noreferrer"><span class="e">📝</span>블로그</a>
     </nav>
   </div>
@@ -770,7 +787,7 @@
       <a href="https://whdhrdus07-beep.github.io/cut-atelier/">컷 아틀리에</a>
       <a href="https://whdhrdus07-beep.github.io/beauty-atelier/">뷰티 아틀리에</a>
       <a href="https://whdhrdus07-beep.github.io/kkoma-promptkit/">꼬마 프롬프트 제조기</a>
-      <a href="https://hwani-portfolio.vercel.app">포트폴리오</a>
+      <a data-owner-only hidden href="https://hwani-portfolio.vercel.app">포트폴리오</a>
       <a href="https://blog.naver.com/whdhrdus07" target="_blank" rel="noopener noreferrer">블로그</a>
     </nav>
   </footer>
@@ -2283,5 +2300,283 @@
 })();
 </script>
 <!-- /ATELIER_SYNC_WIDGET -->
+<!-- HWANI_SYNC_GUARD -->
+<script>
+/* ===== 동기화 PIN 3회 오류 잠금 (atelier sync guard) =====
+   - 인증 실패(pin_mismatch)만 실패로 셉니다. 네트워크 오류·기타 오류는 세지 않습니다.
+   - 3회 연속 실패 → 30분 잠금 (localStorage 저장, 새로고침해도 유지)
+   - PIN이 맞아 ok:true 를 받으면 실패·잠금 기록을 지우고 본인 모드(hwani_owner_mode=1)를 켭니다.
+*/
+(function(){
+  "use strict";
+  var FAIL_KEY = "atelier_sync_fail_count";
+  var LOCK_KEY = "atelier_sync_locked_until";
+  var OWNER_KEY = "hwani_owner_mode";
+  var MAX_FAIL = 3;
+  var LOCK_MIN = 30;
+  var LOCK_MS = LOCK_MIN * 60 * 1000;
+  var SYNCEXEC = /script\.google\.com\/macros\/s\//;
+
+  function g(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function s(k,v){ try{ window.localStorage.setItem(k,String(v)); }catch(e){} }
+  function d(k){ try{ window.localStorage.removeItem(k); }catch(e){} }
+  function fails(){ var n = parseInt(g(FAIL_KEY) || "0", 10); return isNaN(n) ? 0 : n; }
+  function lockUntil(){ var n = parseInt(g(LOCK_KEY) || "0", 10); return isNaN(n) ? 0 : n; }
+  function leftMs(){ var u = lockUntil(); return u > Date.now() ? (u - Date.now()) : 0; }
+  function locked(){ return leftMs() > 0; }
+  function leftText(){
+    var ms = leftMs(), min = Math.ceil(ms / 60000);
+    if(min >= 60) return Math.ceil(min / 60) + "시간";
+    return Math.max(1, min) + "분";
+  }
+  function lockText(){ return "3회 연속 오류로 시도가 제한되었습니다. " + leftText() + " 뒤에 다시 시도해 주세요."; }
+  function failText(n){
+    if(n >= MAX_FAIL) return lockText();
+    return "비밀번호가 틀렸습니다 (" + n + "/" + MAX_FAIL + "). " + (MAX_FAIL - n) + "번 더 틀리면 " + LOCK_MIN + "분간 시도가 제한됩니다.";
+  }
+  function isAuthError(m){ return /pin_mismatch|pinMismatch|unauthor|forbidden/i.test(String(m || "")); }
+
+  /* ── 화면 반영 ── */
+  var CTRL_IDS = ["asPin", "asUpload", "asDownload", "sheetSave", "btnSheetRefresh"];
+  function el(id){ return document.getElementById(id); }
+  function applyUI(){
+    var on = locked();
+    for(var i=0;i<CTRL_IDS.length;i++){
+      var e = el(CTRL_IDS[i]);
+      if(!e) continue;
+      if(on){
+        e.disabled = true;
+        e.style.opacity = ".5";
+        e.style.cursor = "not-allowed";
+        if(e.tagName === "BUTTON") e.setAttribute("aria-disabled", "true");
+      }else if(e.getAttribute("aria-disabled") === "true"){
+        e.disabled = false;
+        e.style.opacity = "";
+        e.style.cursor = "";
+        e.removeAttribute("aria-disabled");
+      }
+    }
+    var st = el("asStatus");
+    if(st && on && !/시도가 제한/.test(st.textContent || "")){
+      st.textContent = lockText();
+      st.style.color = "#ff7b7b";
+    }
+    return on;
+  }
+  function noteSuccess(){
+    d(FAIL_KEY); d(LOCK_KEY);
+    s(OWNER_KEY, "1");
+    try{ window.dispatchEvent(new Event("hwaniowner")); }catch(e){}
+    applyUI();
+  }
+  function noteFail(){
+    var n = fails() + 1;
+    s(FAIL_KEY, n);
+    if(n >= MAX_FAIL){
+      s(LOCK_KEY, Date.now() + LOCK_MS);
+      applyUI();
+      return lockText();
+    }
+    applyUI();
+    return failText(n);
+  }
+
+  /* ── 동기화 요청(fetch) 가로채기: 인증 실패만 세고, 막혔을 때는 요청 자체를 보내지 않음 ── */
+  var origFetch = window.fetch;
+  if(typeof origFetch === "function"){
+    window.fetch = function(input, init){
+      var url = "";
+      try{ url = (typeof input === "string") ? input : ((input && input.url) || ""); }catch(e){}
+      if(!SYNCEXEC.test(url) || (init && init.method && String(init.method).toUpperCase() === "OPTIONS")){
+        return origFetch.apply(this, arguments);
+      }
+      if(locked()){
+        var body = JSON.stringify({ ok: false, error: lockText() });
+        try{
+          return Promise.resolve(new Response(body, { status: 200, headers: { "Content-Type": "application/json" } }));
+        }catch(e){
+          return Promise.reject(new Error(lockText()));
+        }
+      }
+      return origFetch.apply(this, arguments).then(function(res){
+        if(!res || res.status !== 200) return res;
+        var reading;
+        try{ reading = res.clone().text(); }catch(e){ return res; }
+        return reading.then(function(txt){
+          var data;
+          try{ data = JSON.parse(txt); }catch(e){ return res; }
+          if(!data || typeof data !== "object") return res;
+          if(data.ok === true){ noteSuccess(); return res; }
+          if(data.ok === false && isAuthError(data.error)){
+            var msg = noteFail();
+            try{
+              data.error = msg;
+              return new Response(JSON.stringify(data), { status: 200, headers: { "Content-Type": "application/json" } });
+            }catch(e){ return res; }
+          }
+          return res;
+        }).catch(function(){ return res; });
+      });
+    };
+  }
+
+  /* ── 모달을 열 때 남은 시도 안내 / 잠금 안내 ── */
+  function onOpen(){
+    var st = el("asStatus");
+    if(!st) return;
+    if(locked()){
+      st.textContent = lockText();
+      st.style.color = "#ff7b7b";
+    }else if(fails() > 0){
+      st.textContent = "비밀번호를 " + fails() + "번 틀렸습니다 (" + fails() + "/" + MAX_FAIL + ").";
+      st.style.color = "#ff7b7b";
+    }
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    if(t.closest("#atelierSyncBtn")){ setTimeout(function(){ applyUI(); onOpen(); }, 30); }
+    if(t.closest("#asUpload,#asDownload,#sheetSave,#btnSheetRefresh") && locked()){
+      setTimeout(function(){ applyUI(); }, 0);
+    }
+  }, true);
+
+  function boot(){
+    applyUI();
+    window.addEventListener("focus", function(){ if(!locked()) applyUI(); });
+    setInterval(function(){ if(!locked() && document.querySelector('[aria-disabled="true"]')) applyUI(); }, 15000);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  /* 점검·복구용 (본인만 쓰는 값) */
+  window.HwaniSyncGuard = {
+    fails: fails,
+    locked: locked,
+    lockText: lockText,
+    reset: function(){ d(FAIL_KEY); d(LOCK_KEY); applyUI(); }
+  };
+})();
+</script>
+<!-- /HWANI_SYNC_GUARD -->
+<!-- HWANI_OWNER_GUARD -->
+<script>
+/* ===== 화니 본인 전용 · 포트폴리오 링크 가드 =====
+   기본: 포트폴리오 링크 숨김(data-owner-only)
+   본인 모드: localStorage hwani_owner_mode = "1", ?owner=1, #owner,
+              또는 운영자 잠금 해제(body.unlocked · 일러스트 아틀리에)
+   본인 모드가 켜지는 길: 위 URL · 숨은 토글 · 🔄 동기화 PIN 인증 성공(sync guard)
+   끄기: ?owner=0 또는 패밀리 바 라벨 5번 클릭 / Ctrl+Shift+P 토글
+*/
+(function(){
+  "use strict";
+  var STATE_KEY = "hwani_owner_mode";                 /* "1" 켬 · "0" 끔 · 없음 자동 판단 */
+
+  function ls(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function lset(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){} }
+
+  function lockOpen(){ return !!(document.body && document.body.classList.contains("unlocked")); }
+  function isOwner(){
+    var s = ls(STATE_KEY);
+    if(s === "1") return true;
+    if(s === "0") return false;
+    return lockOpen();
+  }
+  function render(){
+    var on = isOwner();
+    var root = document.documentElement;
+    if(on) root.classList.add("hwani-owner"); else root.classList.remove("hwani-owner");
+    var els = document.querySelectorAll("[data-owner-only]");
+    for(var i=0;i<els.length;i++){
+      if(on){ els[i].removeAttribute("hidden"); els[i].hidden = false; }
+      else { els[i].setAttribute("hidden",""); els[i].hidden = true; }
+    }
+    return on;
+  }
+  function toast(text){
+    var el = document.getElementById("hwaniOwnerToast");
+    if(!el){
+      el = document.createElement("div");
+      el.id = "hwaniOwnerToast";
+      el.setAttribute("role","status");
+      el.setAttribute("aria-live","polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.className = "on";
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.className = ""; }, 2200);
+  }
+  function toggle(){
+    var next = !isOwner();
+    lset(STATE_KEY, next ? "1" : "0");
+    render();
+    toast(next ? "🔓 본인 모드 켜짐 · 포트폴리오 링크 표시" : "🔒 본인 모드 꺼짐 · 포트폴리오 링크 숨김");
+  }
+
+  /* 1) URL로 열기: ?owner=1 · ?owner=0 · #owner  (적용 뒤 주소창은 깨끗하게) */
+  try{
+    var q = window.location.search || "", h = window.location.hash || "", m = null;
+    if(/[?&]owner=(1|true|on)(&|$|#)/i.test(q)) m = "1";
+    else if(/[?&]owner=(0|false|off)(&|$|#)/i.test(q)) m = "0";
+    else if(/^#owner(|$)/i.test(h)) m = "1";
+    if(m){
+      lset(STATE_KEY, m);
+      if(window.history && window.history.replaceState){
+        var nq = q.replace(/([?&])owner=(1|true|on|0|false|off)(?=&|$)/i, "$1");
+        if(nq === "?" || nq === "&") nq = "";
+        else { nq = nq.replace(/^&/, "?").replace(/[?&]$/, "").replace(/\?&/, "?"); }
+        var nh = /^#owner(|$)/i.test(h) ? "" : h;
+        window.history.replaceState(null, "", window.location.pathname + nq + nh);
+      }
+    }
+  }catch(e){}
+
+  /* 2) 패밀리 바 라벨 등 링크가 아닌 곳 5번 연속 클릭 */
+  var taps = 0, tapT = null;
+  function bump(){
+    taps++;
+    clearTimeout(tapT);
+    tapT = setTimeout(function(){ taps = 0; }, 2600);
+    if(taps >= 5){ taps = 0; toggle(); }
+  }
+  function bindNavs(){
+    var navs = document.querySelectorAll('[aria-label="패밀리 사이트"]');
+    for(var i=0;i<navs.length;i++){
+      (function(nav){
+        nav.addEventListener("click", function(e){
+          var t = e.target;
+          if(t && t.closest && t.closest("a")) return;
+          bump();
+        });
+      })(navs[i]);
+    }
+  }
+  /* 3) 단축키 Ctrl/Cmd + Shift + P */
+  document.addEventListener("keydown", function(e){
+    var k = (e.key || "").toLowerCase();
+    if(k === "p" && e.shiftKey && (e.ctrlKey || e.metaKey)){ e.preventDefault(); toggle(); }
+  }, false);
+
+  /* 4) 잠금 해제 · 동기화 성공 · 창 복귀 때 다시 판단 */
+  function boot(){
+    render();
+    bindNavs();
+    if(window.MutationObserver && document.body){
+      try{ new MutationObserver(function(){ render(); }).observe(document.body, { attributes:true, attributeFilter:["class"] }); }catch(e){}
+    }
+    window.addEventListener("hwaniowner", render);
+    document.addEventListener("click", function(e){
+      var t = e.target;
+      if(t && t.closest && t.closest("#atelierSyncModal,#sheetForm,#btnSheetRefresh,#asSave,#lockForm")) setTimeout(render, 700);
+    }, true);
+    window.addEventListener("focus", function(){ setTimeout(render, 150); });
+    window.addEventListener("storage", function(e){ if(e.key === STATE_KEY) render(); });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- /HWANI_OWNER_GUARD -->
 </body>
 </html>
