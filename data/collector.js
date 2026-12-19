@@ -1464,7 +1464,9 @@
         var ok = saveFile(f, md, "text/markdown;charset=utf-8");
         status(ok ? "MD 저장: " + f : "저장 실패", ok ? "ok" : "bad"); toast(ok ? "MD 저장됨" : "저장 실패");
       });
-      window.__AI_COLLECTOR__ = { collect: collectPage, diagnose: diagnosePage, buildRevisedScript: buildRevisedScript, rule: activeRule, version: VERSION, last: function () { return { result: lastResult, diag: lastDiag }; }, diagnoseAndSave: function () { var d = diagnosePage(); var c = buildRevisedScript(d); return { diag: d, code: c, file: diagFileName(d) }; } };
+      var hooks = { collect: collectPage, diagnose: diagnosePage, buildRevisedScript: buildRevisedScript, rule: activeRule, version: VERSION, last: function () { return { result: lastResult, diag: lastDiag }; }, diagnoseAndSave: function () { var d = diagnosePage(); var c = buildRevisedScript(d); return { diag: d, code: c, file: diagFileName(d) }; } };
+      window.__AI_COLLECTOR__ = hooks;
+      try { if (typeof unsafeWindow !== "undefined" && unsafeWindow) unsafeWindow.__AI_COLLECTOR__ = hooks; } catch (e) {}
     }
 
     function boot() {
