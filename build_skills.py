@@ -839,12 +839,137 @@ os.makedirs(BASE, exist_ok=True)
 
 CAT_ORDER = ["탬퍼몽키", "크롤링·자동화", "웹앱·UI", "GitHub·배포", "옵시디언·노션", "Windows·CLI"]
 
+# ───────────────────────── 사이트 메타데이터 ─────────────────────────
+# AI 아틀리에 '사이트별 묶어보기'와 만능 수집기 사이트 규칙이 함께 쓰는 분류.
+# 순서가 UI 칩 순서이며, 각 스킬의 sites[0] 이 '사이트별 묶어보기'의 대표 사이트다.
+SITE_GROUPS = [
+    {"key": "acon", "name": "ACON", "emoji": "🎯", "color": "#f4a86b", "desc": "에이콘3D 0원 주문·작가 일괄 다운로드·옵시디언 저장", "hosts": ["acon3d.com"]},
+    {"key": "tumblbug", "name": "Tumblbug", "emoji": "🧶", "color": "#ff9fce", "desc": "텀블벅 후기·스토리·업데이트 수집과 저장", "hosts": ["tumblbug.com"]},
+    {"key": "naver", "name": "Naver", "emoji": "🟢", "color": "#5ee2a8", "desc": "네이버 블로그 iframe 본문·스마트에디터·마이플레이스", "hosts": ["blog.naver.com", "section.blog.naver.com", "m.blog.naver.com", "place.naver.com", "smartstore.naver.com", "naver.com"]},
+    {"key": "postype", "name": "Postype", "emoji": "📮", "color": "#ffb86b", "desc": "포스타입 시리즈·글·이미지 저장", "hosts": ["postype.com"]},
+    {"key": "creativefabrica", "name": "Creative Fabrica", "emoji": "🧵", "color": "#c3b8f8", "desc": "크리에이티브 파브리카 데일리 기프트·지연 렌더 목록", "hosts": ["creativefabrica.com"]},
+    {"key": "fab", "name": "Epic Games Fab", "emoji": "⚡", "color": "#7cc4ff", "desc": "에픽게임즈 Fab 기간한정 무료 수집·마감 시각", "hosts": ["fab.com"]},
+    {"key": "github", "name": "GitHub", "emoji": "🐙", "color": "#9d8bff", "desc": "GitHub Pages·Actions·저장소 배포", "hosts": ["github.com"]},
+    {"key": "youtube", "name": "YouTube", "emoji": "▶️", "color": "#ff7a90", "desc": "유튜브 댓글 수집·메타 지연·영상 다운로드", "hosts": ["youtube.com", "youtu.be"]},
+    {"key": "instagram", "name": "Instagram / Threads", "emoji": "📸", "color": "#f4a86b", "desc": "인스타그램·스레드 딥링크·리뷰 웹툴", "hosts": ["instagram.com", "threads.net", "threads.com"]},
+    {"key": "zepeto", "name": "ZEPETO", "emoji": "🕺", "color": "#6fe3c2", "desc": "제페토 크루·라이브·로그인 유지", "hosts": ["zepeto.me", "zepeto.com"]},
+    {"key": "notion", "name": "Notion", "emoji": "🗂️", "color": "#ececf6", "desc": "노션 웹클리퍼·API·DB 연결", "hosts": ["notion.so", "notion.site"]},
+    {"key": "obsidian", "name": "Obsidian", "emoji": "🪨", "color": "#c3b8f8", "desc": "옵시디언 노트 저장·링크·이미지·파일 정리", "hosts": []},
+    {"key": "windows", "name": "Windows / 로컬", "emoji": "🖥️", "color": "#6fe3c2", "desc": "Windows·CLI·로컬 자동화 프로그램", "hosts": []},
+    {"key": "generic", "name": "범용 / 웹 자동화", "emoji": "🪄", "color": "#9d8bff", "desc": "어느 사이트에서도 쓰는 수집·진단·UI 스킬", "hosts": []},
+]
+
+# 스킬 id → [대표 사이트, 보조 사이트...] (실제 대화의 출처·태그 기준)
+SKILL_SITES = {
+    "naver-blog-iframe-selector": ["Naver", "Obsidian"],
+    "snapshot-debug-button": ["범용 / 웹 자동화", "Naver", "Obsidian"],
+    "spa-list-to-detail-dup": ["Tumblbug", "Obsidian"],
+    "missing-tab-guard": ["Tumblbug"],
+    "diagnostic-report-batch": ["Tumblbug", "범용 / 웹 자동화"],
+    "lazy-render-scroll-retry": ["Creative Fabrica"],
+    "log-buffer-menu": ["Creative Fabrica", "범용 / 웹 자동화"],
+    "filename-byte-limit": ["Postype", "Obsidian"],
+    "image-size-budget": ["Obsidian", "Postype"],
+    "image-magic-bytes": ["Obsidian", "Postype"],
+    "series-resave-overwrite": ["Postype", "Obsidian"],
+    "badge-climb-capture": ["Tumblbug"],
+    "readiness-count-check": ["Tumblbug", "Obsidian"],
+    "autocomplete-human-click": ["ZEPETO", "범용 / 웹 자동화"],
+    "login-fallback-chain": ["ZEPETO", "범용 / 웹 자동화"],
+    "page-snapshot-for-ai": ["범용 / 웹 자동화"],
+    "floating-button-top-layer": ["범용 / 웹 자동화"],
+    "sandbox-pointevent-view": ["Tumblbug"],
+    "assemble-then-save": ["Tumblbug", "Obsidian"],
+    "bg-tab-storage-handshake": ["Tumblbug", "Obsidian"],
+    "spa-meta-stale-title": ["YouTube", "Obsidian"],
+    "pagination-three-state": ["Tumblbug"],
+    "empty-is-not-end": ["Tumblbug"],
+    "hidden-tab-pause": ["Tumblbug"],
+    "filename-sanitize": ["Tumblbug", "Obsidian"],
+    "save-retry-backoff": ["Tumblbug", "Obsidian"],
+    "file-lock-sequential-write": ["Tumblbug", "Obsidian"],
+    "client-render-crawl-limit": ["범용 / 웹 자동화", "Tumblbug", "GitHub"],
+    "sender-separation": ["범용 / 웹 자동화"],
+    "structure-copy-button": ["범용 / 웹 자동화", "Tumblbug"],
+    "canvas-to-img-save": ["Naver", "Tumblbug", "Instagram / Threads"],
+    "deep-link-iframe-blocked": ["Instagram / Threads", "Naver"],
+    "template-randomization": ["범용 / 웹 자동화", "Tumblbug"],
+    "css-watermark-opacity": ["범용 / 웹 자동화"],
+    "flex-image-row": ["Obsidian"],
+    "review-tool-single-html": ["범용 / 웹 자동화", "Naver", "Instagram / Threads"],
+    "local-stt-app": ["Windows / 로컬"],
+    "powershell-git-push": ["GitHub", "Windows / 로컬"],
+    "static-deploy-routes": ["GitHub", "범용 / 웹 자동화"],
+    "powershell-startup-bat": ["Windows / 로컬"],
+    "drive-mount-delay": ["Windows / 로컬"],
+    "web-clipper-md-fidelity": ["Notion", "Obsidian"],
+    "clipper-template-regex": ["Notion", "Obsidian"],
+    "naver-editor-paste": ["Naver", "Obsidian"],
+    "obsidian-heading-fold": ["Obsidian"],
+    "everything-search": ["Windows / 로컬"],
+    "local-path-unreachable": ["Windows / 로컬", "범용 / 웹 자동화"],
+    "match-scope-mismatch": ["범용 / 웹 자동화"],
+    "translation-extension-dom": ["범용 / 웹 자동화", "Obsidian"],
+    "alt-selector-trap": ["범용 / 웹 자동화", "Obsidian"],
+    "index-key-fragile-state": ["범용 / 웹 자동화", "Obsidian"],
+    "late-render-null-guard": ["Tumblbug"],
+    "retry-ladder": ["Tumblbug", "범용 / 웹 자동화"],
+    "download-intercept-hooks": ["ACON", "범용 / 웹 자동화"],
+    "not-active-back-guard": ["Creative Fabrica"],
+    "dedupe-record-and-autoclose": ["ACON", "범용 / 웹 자동화"],
+    "skip-tracker-ui": ["ACON", "범용 / 웹 자동화"],
+    "floating-panel-drag": ["ACON", "범용 / 웹 자동화"],
+    "toast-singleton": ["Tumblbug", "범용 / 웹 자동화"],
+    "title-body-dedupe": ["Tumblbug", "Obsidian"],
+    "collect-then-download-two-phase": ["ACON", "범용 / 웹 자동화"],
+    "site-scan-json-add-screen": ["ACON", "범용 / 웹 자동화"],
+    "zero-price-order-flow": ["ACON"],
+    "scheduled-scrape-alert-bot": ["Naver", "GitHub"],
+    "smtp-multi-provider": ["범용 / 웹 자동화", "GitHub"],
+    "hidden-state-harvest": ["범용 / 웹 자동화"],
+    "tab-capture-gif": ["범용 / 웹 자동화", "Obsidian"],
+    "partial-list-refuse-save": ["Tumblbug", "범용 / 웹 자동화"],
+    "unattended-batch-ui": ["ACON", "Tumblbug"],
+    "obsidian-uri-launch": ["Obsidian"],
+    "note-order-placeholder-links": ["Obsidian"],
+    "image-dedupe-by-url": ["Obsidian"],
+    "profile-cache-tab": ["Tumblbug"],
+    "notion-integration-setup": ["Notion"],
+    "wayback-page-fetch-translate": ["Obsidian", "범용 / 웹 자동화"],
+    "swf-hover-recreate": ["범용 / 웹 자동화"],
+    "snapshot-to-plan-build": ["범용 / 웹 자동화"],
+    "hidden-traces-hunt": ["범용 / 웹 자동화"],
+    "pyw-vs-bat-startup": ["Windows / 로컬"],
+    "floating-capslock-clicker": ["Windows / 로컬"],
+    "process-targeted-autochat": ["Windows / 로컬"],
+    "drag-drop-file-sorter": ["Windows / 로컬"],
+    "ytdlp-codec-choice": ["YouTube", "Windows / 로컬"],
+    "live-caption-translate-fix": ["ZEPETO", "범용 / 웹 자동화"],
+    "crawler-source-add": ["Epic Games Fab", "GitHub"],
+    "gh-web-hidden-dotfolder": ["GitHub"],
+    "review-template-honesty": ["범용 / 웹 자동화", "Naver", "Tumblbug"],
+    "japanese-name-slogan": ["범용 / 웹 자동화"],
+}
+
+
+def sites_of(skill_id):
+    """sites 메타데이터 정규화 — 첫 번째가 대표 사이트, 나머지는 SITE_GROUPS 순서로 정렬한다."""
+    order = {g["name"]: i for i, g in enumerate(SITE_GROUPS)}
+    raw = list(dict.fromkeys(SKILL_SITES.get(skill_id) or ["범용 / 웹 자동화"]))
+    if not raw:
+        raw = ["범용 / 웹 자동화"]
+    return [raw[0]] + sorted(raw[1:], key=lambda n: order.get(n, 999))
+
+for _s in SKILLS:
+    _s["sites"] = sites_of(_s["id"])
+
 data = {
     "generatedAt": "2026-12-11",
     "source": "claude.ai 계정 화니 · Free — 채팅 30개 중 기술·개발·자동화 27개 (일상 3개 제외)",
     "totalChats": 27,
     "totalSkills": len(SKILLS),
     "categories": CAT_ORDER,
+    "siteGroups": SITE_GROUPS,
     "skills": SKILLS,
 }
 
@@ -927,3 +1052,34 @@ with open(os.path.join(BASE, "extracted-skills.md"), "w", encoding="utf-8") as f
 print("skills:", len(SKILLS))
 print("json bytes:", os.path.getsize(os.path.join(BASE, "extracted-skills.json")))
 print("md bytes:", os.path.getsize(os.path.join(BASE, "extracted-skills.md")))
+
+# ── data/skills.json · data/skills.js 에 sites 메타데이터 반영 (88개 전체) ──
+_live_path = os.path.join(BASE, "data", "skills.json")
+if os.path.exists(_live_path):
+    with open(_live_path, encoding="utf-8") as f:
+        _live = json.load(f)
+    _names = {g["name"] for g in SITE_GROUPS}
+    _missing = []
+    for _sk in _live.get("skills", []):
+        _sites = [n for n in sites_of(_sk.get("id")) if n in _names]
+        if _sk.get("id") not in SKILL_SITES:
+            _missing.append(_sk.get("id"))
+        _sk["sites"] = _sites
+    # 파일 안에서 직접 넣은 sites(커스텀) 값도 정규화: 첫 번째는 대표 사이트로 유지, 나머지만 그룹 순서로 정렬
+    _names_list = [g["name"] for g in SITE_GROUPS]
+    for _sk in _live.get("skills", []):
+        if not isinstance(_sk.get("sites"), list) or not _sk["sites"]:
+            _sk["sites"] = ["범용 / 웹 자동화"]
+        _clean = [n for n in dict.fromkeys(_sk["sites"]) if n in _names_list]
+        if not _clean:
+            _clean = ["범용 / 웹 자동화"]
+        _sk["sites"] = [_clean[0]] + sorted(_clean[1:], key=lambda n: _names_list.index(n))
+    # siteGroups를 데이터 순서(고정)로 맞춘다
+    _live["siteGroups"] = SITE_GROUPS
+    with open(_live_path, "w", encoding="utf-8") as f:
+        json.dump(_live, f, ensure_ascii=False, indent=2)
+    with open(os.path.join(BASE, "data", "skills.js"), "w", encoding="utf-8") as f:
+        f.write("/* AI Atelier 데이터 폴백 — data/skills.json 에서 자동 생성 */\nwindow.ATELIER_DATA = ")
+        f.write(json.dumps(_live, ensure_ascii=False, separators=(",", ":")))
+        f.write(";\n")
+    print("data/skills.json annotate ok · missing map:", _missing or "none")

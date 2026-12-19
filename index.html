@@ -463,6 +463,86 @@
     border:1px solid rgba(111,227,194,.22);border-radius:99px;padding:2px 8px;
   }
 
+  /* ---------- 사이트별 정렬 / 필터 ---------- */
+  .sitebar,.sortbar{max-width:1200px;margin:0 auto;display:flex;align-items:flex-start;gap:8px;padding:0 0 8px}
+  .sortbar{padding-bottom:10px}
+  .sitebar .ft,.sortbar .ft{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted-2);padding-top:6px;flex:none}
+  .sitechips,.sortchips{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+  .sitechip{
+    display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:99px;
+    border:1px solid var(--line-soft);background:rgba(255,255,255,.025);
+    font-size:11.5px;font-weight:650;color:var(--muted);transition:all .15s;white-space:nowrap;
+  }
+  .sitechip .dot{width:6px;height:6px;border-radius:50%;flex:none}
+  .sitechip .n{font-family:var(--mono);font-size:10px;opacity:.65;font-weight:700}
+  .sitechip:hover{color:#fff;border-color:rgba(157,139,255,.45);background:rgba(157,139,255,.12)}
+  .sitechip[aria-pressed="true"]{color:#0d0b1a;border-color:transparent;background:linear-gradient(160deg,#cfc5ff,#9b89ff)}
+  .sitechip[aria-pressed="true"] .n{opacity:.72}
+  .sortchip{
+    display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:8px;
+    border:1px solid var(--line-soft);background:rgba(18,18,27,.7);
+    font-size:11.5px;font-weight:700;color:var(--muted);transition:all .15s;white-space:nowrap;
+  }
+  .sortchip:hover{color:#fff;border-color:rgba(157,139,255,.45)}
+  .sortchip[aria-pressed="true"]{color:#fff;border-color:rgba(157,139,255,.55);background:linear-gradient(180deg,rgba(157,139,255,.26),rgba(157,139,255,.1))}
+  .badge.site{color:var(--sc,#c3b8f8);background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.12);font-size:10px;padding:3px 7px}
+  .badge.site i{background:var(--sc,#c3b8f8)}
+  #grid.grouped{display:block}
+  .sgroup{margin-bottom:26px}
+  .sghead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin-bottom:12px;border:1px solid var(--line-soft);border-radius:14px;background:linear-gradient(178deg,rgba(23,23,34,.9),rgba(15,15,23,.9))}
+  .sgtitle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1}
+  .sgtitle .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .sgtitle b{font-size:15px;font-weight:800;color:var(--text)}
+  .sgtitle .n{font-family:var(--mono);font-size:11px;font-weight:700;color:#cfc6ff;border:1px solid rgba(157,139,255,.3);border-radius:99px;padding:1px 7px}
+  .sgdesc{font-size:11.5px;color:var(--muted-2);min-width:0}
+  .sgactions{display:flex;gap:6px;flex-wrap:wrap}
+  .sgroup .cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(352px,1fr));align-items:start}
+  .sitehitbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;font-size:12px;color:var(--muted)}
+  .sitehitbar b{color:#cfc6ff}
+
+  /* ---------- 만능 수집기 탭 ---------- */
+  .cwrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  .ccard{min-width:0;border:1px solid var(--line-soft);border-radius:var(--radius);background:linear-gradient(178deg,rgba(23,23,34,.96),rgba(16,16,24,.98));box-shadow:var(--shadow);padding:16px}
+  .ccard-head{margin-bottom:10px}
+  .ccard-head h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .ccard-head p{margin:4px 0 0;font-size:12.2px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .cfield{display:grid;gap:7px;margin-top:12px}
+  .cfield-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .clbl{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .clbl b{color:#cfc6ff;font-family:var(--mono)}
+  .cchk{display:flex;gap:14px;flex-wrap:wrap;font-size:12.2px;color:var(--muted)}
+  .cchk label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .cchk input{accent-color:#8f7bff}
+  .cbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .cbtn{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line-soft);background:rgba(255,255,255,.03);font-size:11.5px;font-weight:650;color:var(--muted);white-space:nowrap;transition:all .15s}
+  .cbtn:hover{color:#fff;border-color:rgba(157,139,255,.45);background:rgba(157,139,255,.12)}
+  .cbtn.done{color:#0f2018;background:linear-gradient(180deg,#7ef0c2,#4bd7a4);border-color:transparent}
+  .cskill-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:6px;max-height:290px;overflow:auto;padding:8px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(8,8,13,.5);scrollbar-width:thin}
+  .cskill{display:flex;align-items:flex-start;gap:7px;padding:6px 7px;border-radius:8px;border:1px solid transparent;font-size:11.5px;line-height:1.45;color:var(--muted);cursor:pointer;min-width:0}
+  .cskill > span{min-width:0;flex:1}
+  .cskill:hover{background:rgba(157,139,255,.08);color:var(--text)}
+  .cskill input{margin-top:2px;accent-color:#8f7bff;flex:none}
+  .cskill[data-on="1"]{border-color:rgba(157,139,255,.35);background:rgba(157,139,255,.1);color:#ececf6}
+  .cskill .cs-t{display:block;font-weight:650;overflow-wrap:anywhere;word-break:keep-all}
+  .cskill .cs-m{display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted-2);margin-top:1px;word-break:break-word}
+  .cpreview-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+  .cfname{font-family:var(--mono);font-size:11.5px;color:#cfc6ff;background:rgba(157,139,255,.1);border:1px solid rgba(157,139,255,.25);border-radius:7px;padding:4px 8px;word-break:break-all}
+  .cpreview-bar .cbtns{margin-left:auto}
+  .cdownload{height:30px !important;padding:0 12px;font-size:12px}
+  .cpreviewbox{min-width:0}
+  .promptbox.cpreviewbox pre{max-height:460px;max-width:100%;width:100%;word-break:break-all;white-space:pre-wrap;overflow-x:hidden}
+  .ccard-head p,.cnote,.cguide ol{overflow-wrap:anywhere}
+  .cstats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+  .cstat{border:1px solid var(--line-soft);border-radius:10px;padding:6px 10px;background:rgba(18,18,27,.62)}
+  .cstat b{display:block;font-family:var(--mono);font-size:14px;color:#dcd6ff}
+  .cstat span{font-size:10px;color:var(--muted-2)}
+  .cguide{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+  .cguide ol{margin:0;padding-left:20px;display:grid;gap:7px;font-size:12.4px;line-height:1.65;color:#d6d3e6;word-break:keep-all}
+  .cguide ol b{color:#cfc6ff}
+  .cchecks{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start}
+  .cchip{display:inline-flex;align-items:center;font-size:10.5px;font-weight:650;color:#c3b8f8;background:rgba(157,139,255,.09);border:1px solid rgba(157,139,255,.2);border-radius:99px;padding:3px 8px;white-space:nowrap}
+  .cnote{margin:10px 0 0;font-size:11.5px;color:var(--muted-2);line-height:1.6}
+
   /* ---------- 모달 ---------- */
   .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
   .modal.open{display:flex}
@@ -587,6 +667,28 @@
     .tagbar{padding-bottom:8px}
     .tagbar .ft{display:none}
     .tagchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .sitebar,.sortbar{padding-bottom:6px}
+    .sitebar .ft,.sortbar .ft{display:none}
+    .sitechips,.sortchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;width:100%;padding-bottom:2px}
+    .sitechips::-webkit-scrollbar,.sortchips::-webkit-scrollbar{display:none}
+    .sitechip,.sortchip{flex:none}
+    .sgroup .cards{grid-template-columns:1fr;gap:13px}
+    .sghead{padding:10px;flex-direction:column;align-items:stretch;gap:8px}
+    .sgtitle{flex:none;width:100%;min-width:0}
+    .sgdesc{flex-basis:100%;order:5}
+    .sgactions .act{flex:1;justify-content:center}
+    .sgactions .act--open{margin-left:0}
+    .cwrap{gap:12px}
+    .ccard{padding:13px}
+    .cpreview-bar .cbtns{margin-left:0;width:100%}
+    .cguide{grid-template-columns:1fr}
+    .cskill-list{grid-template-columns:1fr;max-height:320px}
+    .promptbox.cpreviewbox pre{max-height:360px}
+    .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;overflow:visible;width:100%}
+    .tabs .tab{padding:0 4px;font-size:11.2px;gap:4px;min-width:0;justify-content:center}
+    .tabs .tab .e{display:none}
+    .tabs .tab .n{font-size:9.5px;padding:0 4px}
+    body[data-tab="collector"] .tools{width:auto;margin-left:auto}
     .tagchips::-webkit-scrollbar{display:none}
     .hero{padding:12px 0 14px;gap:12px}
     .hero h2{font-size:18.5px}
@@ -714,6 +816,9 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
       <button class="tab" role="tab" id="tabStyles" aria-selected="false" aria-controls="panelStyles">
         <span class="e" aria-hidden="true">🎨</span>화풍 도감<span class="n" id="tabNStyles">0</span>
       </button>
+      <button class="tab" role="tab" id="tabCollector" aria-selected="false" aria-controls="panelCollector">
+        <span class="e" aria-hidden="true">🛠</span>만능 수집기<span class="n" id="tabNCollector">JS</span>
+      </button>
     </div>
 
     <div id="panelSkills">
@@ -723,6 +828,14 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
           <span><b id="statCount">0</b> / <span id="statTotal">0</span> 스킬</span>
           <span id="statFav">★ 0</span>
         </div>
+      </div>
+      <div class="sitebar">
+        <span class="ft">SITE</span>
+        <div class="sitechips" id="siteChips" role="group" aria-label="사이트 필터"></div>
+      </div>
+      <div class="sortbar">
+        <span class="ft">정렬</span>
+        <div class="sortchips" id="sortChips" role="group" aria-label="정렬 기준"></div>
       </div>
       <div class="tagbar">
         <span class="ft">TAG</span>
@@ -746,6 +859,15 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
         <div class="meta">
           <span><b id="statStyleCount">0</b> / <span id="statStyleTotal">0</span> 화풍</span>
           <span id="statStyleFav">★ 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="panelCollector" hidden>
+      <div class="bar">
+        <div class="chips" id="collectorSiteChips" role="group" aria-label="수집기 사이트 프리셋"></div>
+        <div class="meta">
+          <span><b id="statCollectorSkills">0</b> 스킬 내장 · <b id="statCollectorLines">0</b>줄</span>
         </div>
       </div>
     </div>
@@ -788,6 +910,18 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     </div>
   </section>
 
+  <section class="hero" id="heroCollector" hidden>
+    <div class="lead">
+      <h2>지금까지 모은 스킬을 하나로 합친 만능 수집기 · 페이지 전체 진단 탬퍼몽키</h2>
+      <p>사이트 프리셋과 <b>내장할 스킬</b>을 고르면 탬퍼몽키용 <b>.user.js</b> 파일이 바로 만들어져요. 설치한 스크립트는 페이지 오른쪽 아래 <b>🧰 만능 수집기</b> 패널에서 <b>📦 이 페이지 수집</b>과 <b>🔬 페이지 전체 진단</b>을 실행해요. 수집이 이상하거나 누락·오탐이 나오면 DOM·반복 카드 후보·지연 이미지·iframe·Shadow DOM·<b>__NEXT_DATA__</b>/JSON-LD·동적 스크롤·차단 신호를 전체 스캔하고, 발견한 셀렉터를 반영한 <b>맞춤 .user.js</b>를 즉시 저장해요.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="heroCollectorSites">15</b><span>사이트 규칙</span></div>
+      <div class="stat"><b id="heroCollectorSkills">28</b><span>스킬 내장</span></div>
+      <div class="stat"><b id="heroCollectorChecks">16</b><span>진단 항목</span></div>
+    </div>
+  </section>
+
   <main class="grid" id="grid" aria-live="polite">
     <div class="skeleton"><i></i>스킬 데이터를 불러오는 중…</div>
   </main>
@@ -796,6 +930,94 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
   </main>
   <main class="sgrid" id="sgrid" aria-live="polite" hidden>
     <div class="skeleton"><i></i>화풍 데이터를 불러오는 중…</div>
+  </main>
+
+  <main class="cwrap" id="collectorWrap" hidden>
+    <section class="ccard">
+      <div class="ccard-head">
+        <h3>1. 사이트 · 스킬 선택</h3>
+        <p id="collectorSiteDesc">위의 사이트 프리셋을 고르면 그 사이트에 맞는 <b>@match</b>와 규칙이 들어가요. <b>자동 매칭</b>은 모든 사이트에서 돌며 도메인에 맞는 규칙을 스스로 골라요.</p>
+      </div>
+      <div class="cfield">
+        <span class="clbl">옵션</span>
+        <div class="cchk">
+          <label><input type="checkbox" id="optAutoScroll" checked /> <span>자동 스크롤로 지연 로딩 유도</span></label>
+          <label><input type="checkbox" id="optKeepRules" checked disabled /> <span>사이트 규칙 15개 내장 (도메인 자동 매칭)</span></label>
+        </div>
+      </div>
+      <div class="cfield">
+        <div class="cfield-top">
+          <span class="clbl">내장할 스킬 <b id="collectorSkillCount">0</b> / <span id="collectorSkillTotal">0</span></span>
+          <div class="cbtns">
+            <button class="cbtn" id="collectorCore" type="button">핵심만</button>
+            <button class="cbtn" id="collectorSiteSkills" type="button">이 사이트 스킬</button>
+            <button class="cbtn" id="collectorAll" type="button">전체 88개</button>
+            <button class="cbtn" id="collectorNone" type="button">비우기</button>
+            <button class="cbtn" id="collectorShowAll" type="button" aria-pressed="false">전체 목록 보기</button>
+          </div>
+        </div>
+        <div class="cskill-list" id="collectorSkills" role="group" aria-label="내장할 스킬 선택"></div>
+        <p class="cnote">스킬의 <b>실전 규칙</b>이 스크립트 안 <code>selectedSkills</code>에 함께 들어가고, 사이트별 규칙(ACON 0원 주문·다운로드, 네이버 iframe, 텀블벅 SPA, 크리에이티브 파브리카 지연 렌더 등)은 런타임에 내장돼요.</p>
+      </div>
+    </section>
+
+    <section class="ccard">
+      <div class="ccard-head">
+        <h3>2. 생성된 탬퍼몽키 <code>.user.js</code></h3>
+        <p id="collectorMeta">스크립트를 만드는 중…</p>
+      </div>
+      <div class="cpreview-bar">
+        <code class="cfname" id="collectorFileName">ai-collector-auto.user.js</code>
+        <div class="cbtns">
+          <button class="cbtn" id="collectorRefresh" type="button">🔄 다시 생성</button>
+          <button class="cbtn" id="collectorCopy" type="button">📋 코드 복사</button>
+          <button class="btn btn--primary cdownload" id="collectorDownload" type="button">⤓ .user.js 다운로드</button>
+        </div>
+      </div>
+      <div class="promptbox cpreviewbox">
+        <div class="cbar"><span class="dots"><i></i><i></i><i></i></span><span class="fname">TAMPERMONKEY USERSCRIPT</span><span class="lang">javascript</span></div>
+        <pre id="collectorPreview">스크립트를 준비하는 중…</pre>
+      </div>
+      <div class="cstats">
+        <div class="cstat"><b id="collectorStatSkills">0</b><span>내장 스킬</span></div>
+        <div class="cstat"><b id="collectorStatRules">0</b><span>사이트 규칙</span></div>
+        <div class="cstat"><b id="collectorStatLines">0</b><span>줄</span></div>
+        <div class="cstat"><b id="collectorStatSize">0KB</b><span>용량</span></div>
+        <div class="cstat"><b id="collectorStatMatch">*://*/*</b><span>@match</span></div>
+      </div>
+    </section>
+
+    <section class="ccard">
+      <div class="ccard-head">
+        <h3>3. 설치와 사용법 · 페이지 전체 진단 항목</h3>
+      </div>
+      <div class="cguide">
+        <ol>
+          <li><b>탬퍼몽키</b>에 새 스크립트를 만들고 위 <b>⤓ .user.js 다운로드</b> 파일을 불러오거나 코드를 붙여 넣어 저장해요. (다운로드 모드가 '브라우저 API'면 zip·7z·skp 같은 원본 파일도 받기 쉬워요.)</li>
+          <li>수집할 페이지를 열면 오른쪽 아래에 <b>🧰 만능 수집기</b> 패널이 떠요. <b>📦 이 페이지 수집</b>을 누르면 해당 사이트 규칙(없으면 자동 감지)으로 카드·이미지·링크·메타·본문·다운로드 대상을 모아 <b>📋 JSON · 📄 MD · ⤓ JSON · ⤓ MD</b>로 복사·저장해요.</li>
+          <li>수집이 이상하거나 빠진 것이 보이면 <b>🔬 페이지 전체 진단</b>을 눌러요. DOM 구조·반복 카드 후보·지연 이미지·iframe·Shadow DOM·구조화 데이터·동적 스크롤·차단/로그인 벽을 스캔해 리포트를 보여 주고, <b>발견한 셀렉터를 반영한 맞춤 .user.js를 즉시 저장</b>해요.</li>
+          <li>저장된 <code>ai-collector-도메인-날짜.user.js</code>를 탬퍼몽키에 넣으면 그 사이트에서 한 번 더 정확하게 수집해요. 패널은 끌어서 옮기고 두 번 누르면 원래 자리로 돌아와요.</li>
+        </ol>
+        <div class="cchecks">
+          <span class="cchip">DOM 구조·깊이·요소 수</span>
+          <span class="cchip">반복 카드 후보 셀렉터</span>
+          <span class="cchip">본문·제목 후보 셀렉터</span>
+          <span class="cchip">지연 이미지 data-src·srcset</span>
+          <span class="cchip">배경 이미지</span>
+          <span class="cchip">같은 출처 / 교차 출처 iframe</span>
+          <span class="cchip">열린 Shadow DOM</span>
+          <span class="cchip">__NEXT_DATA__·JSON-LD·NUXT</span>
+          <span class="cchip">OG·Twitter 메타·제목 불일치</span>
+          <span class="cchip">동적 스크롤·더보기·내부 스크롤</span>
+          <span class="cchip">로그인 벽·캡차·403·404·오류</span>
+          <span class="cchip">비활성·만료 화면 (not active)</span>
+          <span class="cchip">번역 확장 DOM 감지</span>
+          <span class="cchip">다운로드·무료·0원 버튼</span>
+          <span class="cchip">체크박스·비밀번호칸·팝업 양식</span>
+          <span class="cchip">XHR·fetch JSON 엔드포인트</span>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="pfoot">
@@ -832,6 +1054,7 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
   <div class="frame" id="lightFrame"></div>
 </div>
 
+<script src="data/collector.js"></script>
 <script>
 (function(){
   "use strict";
@@ -848,14 +1071,33 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
   var CATS = ["탬퍼몽키","크롤링·자동화","웹앱·UI","GitHub·배포","옵시디언·노션","Windows·CLI","글쓰기·번역"];
   var STYLE_CATS = ["3D·실사","2D·웹툰","일러스트","레트로·픽셀","그래픽·포스터"];
 
-  var BASE = { skills: [], categories: CATS.slice(), meta: {} };
+  var BASE = { skills: [], categories: CATS.slice(), meta: {}, siteGroups: [] };
   var BASE_STYLES = { styles: [], categories: STYLE_CATS.slice(), meta: {} };
   var PIPELINES = [];
+  var SITE_GROUPS = [
+    { key: "acon", name: "ACON", emoji: "🎯", color: "#f4a86b", desc: "에이콘3D 0원 주문·작가 일괄 다운로드·옵시디언 저장", hosts: ["acon3d.com"] },
+    { key: "tumblbug", name: "Tumblbug", emoji: "🧶", color: "#ff9fce", desc: "텀블벅 후기·스토리·업데이트 수집과 저장", hosts: ["tumblbug.com"] },
+    { key: "naver", name: "Naver", emoji: "🟢", color: "#5ee2a8", desc: "네이버 블로그 iframe 본문·스마트에디터·마이플레이스", hosts: ["blog.naver.com", "naver.com"] },
+    { key: "postype", name: "Postype", emoji: "📮", color: "#ffb86b", desc: "포스타입 시리즈·글·이미지 저장", hosts: ["postype.com"] },
+    { key: "creativefabrica", name: "Creative Fabrica", emoji: "🧵", color: "#c3b8f8", desc: "크리에이티브 파브리카 데일리 기프트·지연 렌더 목록", hosts: ["creativefabrica.com"] },
+    { key: "fab", name: "Epic Games Fab", emoji: "⚡", color: "#7cc4ff", desc: "에픽게임즈 Fab 기간한정 무료 수집·마감 시각", hosts: ["fab.com"] },
+    { key: "github", name: "GitHub", emoji: "🐙", color: "#9d8bff", desc: "GitHub Pages·Actions·저장소 배포", hosts: ["github.com"] },
+    { key: "youtube", name: "YouTube", emoji: "▶️", color: "#ff7a90", desc: "유튜브 댓글 수집·메타 지연·영상 다운로드", hosts: ["youtube.com"] },
+    { key: "instagram", name: "Instagram / Threads", emoji: "📸", color: "#f4a86b", desc: "인스타그램·스레드 딥링크·리뷰 웹툴", hosts: ["instagram.com", "threads.net"] },
+    { key: "zepeto", name: "ZEPETO", emoji: "🕺", color: "#6fe3c2", desc: "제페토 크루·라이브·로그인 유지", hosts: ["zepeto.me"] },
+    { key: "notion", name: "Notion", emoji: "🗂️", color: "#ececf6", desc: "노션 웹클리퍼·API·DB 연결", hosts: ["notion.so"] },
+    { key: "obsidian", name: "Obsidian", emoji: "🪨", color: "#c3b8f8", desc: "옵시디언 노트 저장·링크·이미지·파일 정리", hosts: [] },
+    { key: "windows", name: "Windows / 로컬", emoji: "🖥️", color: "#6fe3c2", desc: "Windows·CLI·로컬 자동화 프로그램", hosts: [] },
+    { key: "generic", name: "범용 / 웹 자동화", emoji: "🪄", color: "#9d8bff", desc: "어느 사이트에서도 쓰는 수집·진단·UI 스킬", hosts: [] }
+  ];
+  var LS_VIEW = "aiAtelier.view.v1";
   var favs = new Set();
   var customs = [];
   var styleFavs = new Set();
   var customStyles = [];
-  var state = { tab: "skills", q: "", cat: "all", tag: null, favOnly: false, allTags: false, scat: "all", pipe: "tumblbug" };
+  var state = { tab: "skills", q: "", cat: "all", tag: null, favOnly: false, allTags: false, scat: "all", pipe: "tumblbug", sort: "default", site: "all" };
+  var collectorState = { site: "auto", skills: new Set(), showAll: false, autoScroll: true, code: "", fileName: "" };
+  var collectorReady = false;
 
   var $ = function(sel){ return document.querySelector(sel); };
   var grid = $("#grid");
@@ -979,11 +1221,16 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     var tags = s.tags;
     if(typeof tags === "string") tags = tags.split(",");
     if(!Array.isArray(tags)) tags = [];
+    var sites = s.sites;
+    if(typeof sites === "string") sites = sites.split(",");
+    if(!Array.isArray(sites)) sites = [];
+    sites = sites.map(function(x){ return String(x).trim(); }).filter(function(x){ return x && siteGroupByName(x); });
     return {
       id: String(s.id),
       title: String(s.title || "제목 없음"),
       category: String(s.category || "웹앱·UI"),
       tags: tags.map(function(t){ return String(t).trim(); }).filter(Boolean),
+      sites: sites.length ? sites : ["범용 / 웹 자동화"],
       sourceChat: String(s.sourceChat || ""),
       goal: String(s.goal || ""),
       painPoint: String(s.painPoint || ""),
@@ -1033,15 +1280,82 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     return { total: list.length, byCat: byCat };
   }
 
+  /* ── 사이트 메타·필터 ── */
+  function siteGroupByName(name){
+    for(var i = 0; i < SITE_GROUPS.length; i++){ if(SITE_GROUPS[i].name === name) return SITE_GROUPS[i]; }
+    return null;
+  }
+  function siteGroupByKey(key){
+    for(var i = 0; i < SITE_GROUPS.length; i++){ if(SITE_GROUPS[i].key === key) return SITE_GROUPS[i]; }
+    return null;
+  }
+  function siteCounts(){
+    var bySite = {};
+    SITE_GROUPS.forEach(function(g){ bySite[g.name] = 0; });
+    allSkills().forEach(function(s){
+      (s.sites || []).forEach(function(n){ if(bySite[n] != null) bySite[n]++; });
+    });
+    return bySite;
+  }
+  function siteBadgeHTML(name){
+    var g = siteGroupByName(name);
+    if(!g) return "";
+    return '<span class="badge site" style="--sc:' + esc(g.color || "#c3b8f8") + '" title="' + esc(g.desc || "") + '"><i></i>' + esc((g.emoji ? g.emoji + " " : "") + g.name) + "</span>";
+  }
+  function renderSiteChips(){
+    var c = siteCounts();
+    var total = allSkills().length;
+    var html = '<button class="sitechip" data-site="all" aria-pressed="' + (state.site === "all") + '">🪄 전체 <span class="n">' + total + "</span></button>";
+    SITE_GROUPS.forEach(function(g){
+      var n = c[g.name] || 0;
+      if(!n) return;
+      html += '<button class="sitechip" data-site="' + esc(g.name) + '" aria-pressed="' + (state.site === g.name) + '" title="' + esc(g.desc || "") + '">' +
+        '<span class="dot" style="background:' + esc(g.color || "#9d8bff") + '"></span>' + esc((g.emoji ? g.emoji + " " : "") + g.name) + ' <span class="n">' + n + "</span></button>";
+    });
+    var el = $("#siteChips");
+    if(el) el.innerHTML = html;
+  }
+  function renderSortChips(){
+    var el = $("#sortChips");
+    if(!el) return;
+    el.innerHTML =
+      '<button class="sortchip" data-sort="default" aria-pressed="' + (state.sort === "default") + '">기본순</button>' +
+      '<button class="sortchip" data-sort="site" aria-pressed="' + (state.sort === "site") + '">🗂 사이트별 묶어보기</button>';
+  }
+  function saveView(){
+    try{ localStorage.setItem(LS_VIEW, JSON.stringify({ sort: state.sort, site: state.site })); }catch(e){}
+  }
+  function sitePrompt(name){
+    var g = siteGroupByName(name);
+    var list = allSkills().filter(function(s){ return (s.sites || []).indexOf(name) !== -1; });
+    var lines = ["[" + name + " 사이트 스킬 모음 · " + list.length + "개]"];
+    if(g && g.desc) lines.push(g.desc);
+    list.forEach(function(s, i){
+      lines.push("", "## " + (i + 1) + ". " + s.title);
+      if(s.goal) lines.push("목표: " + s.goal);
+      lines.push(s.aiPrompt || s.solution || "");
+    });
+    return lines.join("\n");
+  }
+  function collectorSites(){
+    return (window.AI_ATELIER_COLLECTOR && window.AI_ATELIER_COLLECTOR.sites) ? window.AI_ATELIER_COLLECTOR.sites : [];
+  }
+  function collectorSiteByKey(key){
+    var list = collectorSites();
+    for(var i = 0; i < list.length; i++){ if(list[i].key === key) return list[i]; }
+    return null;
+  }
+
   /* ── 필터 (스킬) ── */
   function haystack(s){
     return [s.title, s.goal, s.painPoint, s.solution, (s.solutionRules||[]).join(" "),
-      (s.tags||[]).join(" "), s.aiPrompt, s.sourceChat, s.category].join(" \n ").toLowerCase();
+      (s.tags||[]).join(" "), (s.sites||[]).join(" "), s.aiPrompt, s.sourceChat, s.category].join(" \n ").toLowerCase();
   }
   function matches(s){
     if(state.favOnly && !favs.has(s.id)) return false;
     if(state.cat !== "all" && s.category !== state.cat) return false;
     if(state.tag && (s.tags||[]).indexOf(state.tag) === -1) return false;
+    if(state.site !== "all" && (s.sites||[]).indexOf(state.site) === -1) return false;
     if(state.q){
       var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
       var hay = haystack(s);
@@ -1149,10 +1463,11 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     var rulesHTML = rules.length
       ? '<ul class="rules clamp">' + rules.map(function(r){ return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>"
       : "";
-    return '<article class="card" data-id="' + esc(s.id) + '" data-cat="' + esc(s.category) + '">' +
+    return '<article class="card" data-id="' + esc(s.id) + '" data-cat="' + esc(s.category) + '" data-sites="' + esc((s.sites || []).join("|")) + '">' +
       '<div class="head">' +
         '<span class="no">' + n + "</span>" +
         '<span class="badge cat"><i></i>' + esc(s.category) + "</span>" +
+        ((s.sites || []).length ? siteBadgeHTML(s.sites[0]) : "") +
         (s.custom ? '<span class="badge mine">MY</span>' : "") +
         '<button class="fav" data-fav="' + esc(s.id) + '" aria-pressed="' + favs.has(s.id) + '" aria-label="즐겨찾기: ' + esc(s.title) + '" title="즐겨찾기">★</button>' +
       "</div>" +
@@ -1176,11 +1491,11 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
 
   function render(){
     var list = allSkills();
-    var shown = 0, html = "";
-    list.forEach(function(s, i){
-      if(matches(s)){ shown++; html += cardHTML(s, i); }
-    });
+    var items = [];
+    list.forEach(function(s, i){ if(matches(s)) items.push({ s: s, i: i }); });
+    var shown = items.length, html = "";
     if(!shown){
+      grid.classList.remove("grouped");
       if(!list.length){
         html = '<div class="empty"><strong>스킬 데이터를 불러오지 못했어요</strong>data/skills.json 파일을 확인한 뒤 새로고침해 주세요.' +
           '<br><button class="btn" onclick="location.reload()">새로고침</button></div>';
@@ -1188,6 +1503,38 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
         html = '<div class="empty"><strong>조건에 맞는 스킬이 없어요</strong>검색어를 줄이거나 필터를 풀어 보세요.' +
           '<br><button class="btn" data-reset>필터 초기화</button></div>';
       }
+    }else if(state.sort === "site"){
+      grid.classList.add("grouped");
+      html += '<div class="sitehitbar">🗂 사이트별 묶어보기 · <b>' + shown + '</b>개 스킬' + (state.site !== "all" ? ' · 사이트 필터 <b>' + esc(state.site) + '</b>' : "") + '</div>';
+      var groups = {}, order = [];
+      items.forEach(function(it){
+        var key = state.site !== "all" ? state.site : ((it.s.sites && it.s.sites[0]) || "범용 / 웹 자동화");
+        if(!groups[key]){ groups[key] = []; order.push(key); }
+        groups[key].push(it);
+      });
+      var ordered = order.slice().sort(function(a, b){
+        var ia = SITE_GROUPS.map(function(g){ return g.name; }).indexOf(a);
+        var ib = SITE_GROUPS.map(function(g){ return g.name; }).indexOf(b);
+        if(ia === -1) ia = 999; if(ib === -1) ib = 999;
+        return ia - ib;
+      });
+      ordered.forEach(function(name){
+        var g = siteGroupByName(name) || { key: "generic", name: name, emoji: "🪄", color: "#9d8bff", desc: "" };
+        var cs = collectorSiteByKey(g.key);
+        html += '<section class="sgroup" data-group-site="' + esc(name) + '">' +
+          '<div class="sghead">' +
+            '<div class="sgtitle"><span class="dot" style="background:' + esc(g.color || "#9d8bff") + '"></span><b>' + esc((g.emoji ? g.emoji + " " : "") + g.name) + '</b><span class="n">' + groups[name].length + '개</span><span class="sgdesc">' + esc(g.desc || "") + '</span></div>' +
+            '<div class="sgactions">' +
+              '<button class="act" data-site-copy="' + esc(name) + '" title="이 사이트 스킬의 AI 프롬프트를 한 번에 복사">📋 이 사이트 프롬프트 복사</button>' +
+              (cs ? '<button class="act act--open" data-site-collect="' + esc(g.key) + '" title="이 사이트로 만능 수집기 .user.js 만들기">🛠 수집기 만들기</button>' : "") +
+            '</div>' +
+          '</div>' +
+          '<div class="cards">' + groups[name].map(function(it){ return cardHTML(it.s, it.i); }).join("") + '</div>' +
+        '</section>';
+      });
+    }else{
+      grid.classList.remove("grouped");
+      items.forEach(function(it){ html += cardHTML(it.s, it.i); });
     }
     grid.innerHTML = html;
     $("#statCount").textContent = shown;
@@ -1389,6 +1736,7 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
       '<div class="mhead">' +
         '<span class="no">#' + pad2(idx + 1) + "</span>" +
         '<span class="badge cat"><i></i>' + esc(s.category) + "</span>" +
+        (s.sites || []).map(function(n){ return siteBadgeHTML(n); }).join("") +
         (s.custom ? '<span class="badge mine">MY</span>' : "") +
         '<span class="badge" style="color:var(--muted);border-color:var(--line-soft)">' + (favs.has(s.id) ? "★ 즐겨찾기" : "☆") + "</span>" +
       "</div>" +
@@ -1457,6 +1805,9 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
           "</select></div>" +
           '<div class="field"><span>태그 (쉼표 구분)</span><input type="text" name="tags" placeholder="자동화, 결제, 정리" /></div>' +
         "</div>" +
+        '<div class="field"><span>대표 사이트</span><select name="site">' +
+          SITE_GROUPS.map(function(g){ return "<option value=" + JSON.stringify(g.name).replace(/"/g, "&quot;") + ">" + esc((g.emoji ? g.emoji + " " : "") + g.name) + "</option>"; }).join("") +
+        "</select></div>" +
         '<div class="field"><span>원본 대화</span><input type="text" name="sourceChat" placeholder="예: 텀블벅 알림 정리 (2026-12-10)" /></div>' +
         '<div class="field"><span>🎯 목표</span><textarea name="goal" placeholder="이 스킬로 해내려는 것 한두 문장"></textarea></div>' +
         '<div class="field"><span>⚠️ 겪었던 시행착오</span><textarea name="painPoint" placeholder="어디서 어떻게 막혔는지"></textarea></div>' +
@@ -1481,6 +1832,7 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
         title: title,
         category: String(fd.get("category") || CATS[0]),
         tags: String(fd.get("tags") || ""),
+        sites: [String(fd.get("site") || "범용 / 웹 자동화")],
         sourceChat: String(fd.get("sourceChat") || ""),
         goal: String(fd.get("goal") || ""),
         painPoint: String(fd.get("painPoint") || ""),
@@ -1811,33 +2163,46 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
   }
 
   function switchTab(tab){
-    state.tab = (tab === "styles" || tab === "pipelines") ? tab : "skills";
+    state.tab = (tab === "styles" || tab === "pipelines" || tab === "collector") ? tab : "skills";
     var isSkills = state.tab === "skills";
     var isPipes = state.tab === "pipelines";
     var isStyles = state.tab === "styles";
+    var isCollector = state.tab === "collector";
     $("#tabSkills").setAttribute("aria-selected", String(isSkills));
     $("#tabPipelines").setAttribute("aria-selected", String(isPipes));
     $("#tabStyles").setAttribute("aria-selected", String(isStyles));
+    $("#tabCollector").setAttribute("aria-selected", String(isCollector));
     $("#panelSkills").hidden = !isSkills;
     $("#panelPipelines").hidden = !isPipes;
     $("#panelStyles").hidden = !isStyles;
+    $("#panelCollector").hidden = !isCollector;
     $("#heroSkills").hidden = !isSkills;
     $("#heroPipelines").hidden = !isPipes;
     $("#heroStyles").hidden = !isStyles;
+    $("#heroCollector").hidden = !isCollector;
     grid.hidden = !isSkills;
     pgrid.hidden = !isPipes;
     sgrid.hidden = !isStyles;
+    $("#collectorWrap").hidden = !isCollector;
+    var searchBox = qEl && qEl.closest ? qEl.closest(".search") : null;
+    if(searchBox) searchBox.hidden = isCollector;
+    $("#btnFav").hidden = isCollector;
+    $("#btnAdd").hidden = isCollector;
     $("#btnAddLabel").textContent = isStyles ? "새 화풍" : "새 스킬";
-    $("#footNote").textContent = isStyles
-      ? "새로 추가한 화풍과 ★는 이 브라우저(localStorage)에 저장돼요 · 🔄 동기화 → JSON 파일로 백업"
-      : "새로 추가한 스킬과 ★는 이 브라우저(localStorage)에 저장돼요 · 🔄 동기화 → JSON 파일로 백업";
-    qEl.placeholder = isStyles ? "화풍 이름·분위기·용도·프롬프트 검색" : (isPipes ? "파이프라인 단계·스킬·시행착오 검색" : "제목·목표·해결법·태그·프롬프트 검색");
+    if(isCollector){
+      renderCollectorAll();
+    }else{
+      $("#footNote").textContent = isStyles
+        ? "새로 추가한 화풍과 ★는 이 브라우저(localStorage)에 저장돼요 · 🔄 동기화 → JSON 파일로 백업"
+        : "새로 추가한 스킬과 ★는 이 브라우저(localStorage)에 저장돼요 · 🔄 동기화 → JSON 파일로 백업";
+      qEl.placeholder = isStyles ? "화풍 이름·분위기·용도·프롬프트 검색" : (isPipes ? "파이프라인 단계·스킬·시행착오 검색" : "제목·목표·해결법·태그·프롬프트 검색");
+    }
     /* 즐겨찾기 보기는 탭마다 초기화 */
     state.favOnly = false;
     $("#btnFav").setAttribute("aria-pressed", "false");
     if(isStyles) renderStyles();
     else if(isPipes) renderPipelines();
-    else render();
+    else if(isSkills) render();
     document.body.dataset.tab = state.tab;
   }
 
@@ -1854,6 +2219,21 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     if(!b) return;
     state.cat = b.getAttribute("data-cat") || "all";
     renderChips(); render();
+  });
+
+  var siteChipsEl = $("#siteChips");
+  if(siteChipsEl) siteChipsEl.addEventListener("click", function(ev){
+    var b = ev.target.closest(".sitechip");
+    if(!b) return;
+    state.site = b.getAttribute("data-site") || "all";
+    renderSiteChips(); render(); saveView();
+  });
+  var sortChipsEl = $("#sortChips");
+  if(sortChipsEl) sortChipsEl.addEventListener("click", function(ev){
+    var b = ev.target.closest(".sortchip");
+    if(!b) return;
+    state.sort = b.getAttribute("data-sort") === "site" ? "site" : "default";
+    renderSortChips(); render(); saveView();
   });
 
   $("#pipeChips").addEventListener("click", function(ev){
@@ -1892,11 +2272,12 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
   $("#btnExport").addEventListener("click", exportJSON);
   $("#btnImport").addEventListener("click", function(){ fileIn.value = ""; fileIn.click(); });
   fileIn.addEventListener("change", function(){ if(fileIn.files && fileIn.files[0]) importJSON(fileIn.files[0]); });
-  $("#btnAdd").addEventListener("click", function(){ if(state.tab === "styles") openAddStyle(); else openAdd(); });
+  $("#btnAdd").addEventListener("click", function(){ if(state.tab === "styles") openAddStyle(); else if(state.tab === "skills") openAdd(); });
 
   $("#tabSkills").addEventListener("click", function(){ switchTab("skills"); });
   $("#tabPipelines").addEventListener("click", function(){ switchTab("pipelines"); });
   $("#tabStyles").addEventListener("click", function(){ switchTab("styles"); });
+  $("#tabCollector").addEventListener("click", function(){ switchTab("collector"); });
   $("#tabSkills").addEventListener("keydown", function(e){
     if(e.key === "ArrowRight"){ e.preventDefault(); switchTab("pipelines"); $("#tabPipelines").focus(); }
   });
@@ -1906,6 +2287,10 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
   });
   $("#tabStyles").addEventListener("keydown", function(e){
     if(e.key === "ArrowLeft"){ e.preventDefault(); switchTab("pipelines"); $("#tabPipelines").focus(); }
+    if(e.key === "ArrowRight"){ e.preventDefault(); switchTab("collector"); $("#tabCollector").focus(); }
+  });
+  $("#tabCollector").addEventListener("keydown", function(e){
+    if(e.key === "ArrowLeft"){ e.preventDefault(); switchTab("styles"); $("#tabStyles").focus(); }
   });
 
   pgrid.addEventListener("click", function(ev){
@@ -1947,6 +2332,23 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
   grid.addEventListener("click", function(ev){
     var t = ev.target.closest("button");
     if(!t) return;
+
+    if(t.hasAttribute("data-site-copy")){
+      var sname = t.getAttribute("data-site-copy");
+      var baseTxt = t.textContent;
+      copyText(sitePrompt(sname)).then(function(ok){
+        if(ok){
+          t.classList.add("done"); t.textContent = "✓ 복사됨";
+          setTimeout(function(){ t.classList.remove("done"); t.textContent = baseTxt; }, 1600);
+          toast(sname + " 스킬 프롬프트를 복사했어요");
+        }else toast("복사가 막혔어요 · 크게 보기에서 직접 선택해 주세요", true);
+      });
+      return;
+    }
+    if(t.hasAttribute("data-site-collect")){
+      openCollectorForSite(t.getAttribute("data-site-collect"));
+      return;
+    }
 
     var tagBtn = t.closest(".tg");
     if(tagBtn && grid.contains(tagBtn)){
@@ -2006,10 +2408,10 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
       return;
     }
     if(t.hasAttribute("data-reset")){
-      state = { q: "", cat: "all", tag: null, favOnly: false, allTags: state.allTags, tab: state.tab, scat: state.scat };
+      state = { q: "", cat: "all", tag: null, favOnly: false, allTags: state.allTags, tab: state.tab, scat: state.scat, pipe: state.pipe, sort: state.sort, site: state.site };
       qEl.value = "";
       $("#btnFav").setAttribute("aria-pressed", "false");
-      renderChips(); renderTags(); render();
+      renderChips(); renderTags(); renderSiteChips(); renderSortChips(); render();
       return;
     }
   });
@@ -2136,23 +2538,242 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     window.__clampT = setTimeout(applyClamps, 140);
   });
 
+  /* ── 만능 수집기 · 탬퍼몽키 생성기 ── */
+  function collectorCoreIds(){
+    var C = window.AI_ATELIER_COLLECTOR;
+    return (C && C.coreSkillIds) ? C.coreSkillIds.slice() : [];
+  }
+  function collectorSiteGroupName(key){
+    var g = siteGroupByKey(key);
+    return g ? g.name : "";
+  }
+  function collectorSkillIdsForSite(key){
+    var g = siteGroupByKey(key);
+    if(!g) return [];
+    return allSkills().filter(function(s){ return (s.sites || []).indexOf(g.name) !== -1; }).map(function(s){ return s.id; });
+  }
+  function initCollectorSkills(){
+    collectorState.skills = new Set();
+    collectorCoreIds().forEach(function(id){ if(byId(id)) collectorState.skills.add(id); });
+    collectorSkillIdsForSite(collectorState.site).forEach(function(id){ if(byId(id)) collectorState.skills.add(id); });
+  }
+  function setCollectorSite(key, mergeSkills){
+    var sites = collectorSites();
+    var found = collectorSiteByKey(key) || sites[0] || null;
+    collectorState.site = found ? found.key : "auto";
+    if(mergeSkills !== false){
+      collectorCoreIds().forEach(function(id){ if(byId(id)) collectorState.skills.add(id); });
+      collectorSkillIdsForSite(collectorState.site).forEach(function(id){ if(byId(id)) collectorState.skills.add(id); });
+    }
+    renderCollectorAll();
+  }
+  function openCollectorForSite(key){
+    if(state.tab !== "collector") switchTab("collector");
+    setCollectorSite(key, true);
+    var wrap = $("#collectorWrap");
+    if(wrap && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    var g = siteGroupByKey(key);
+    toast((g ? g.name : key) + " 규칙으로 수집기를 만들었어요 · ⤓ .user.js 다운로드");
+  }
+  function renderCollectorSiteChips(){
+    var el = $("#collectorSiteChips");
+    if(!el) return;
+    var sites = collectorSites();
+    var C = window.AI_ATELIER_COLLECTOR;
+    var html = "";
+    sites.forEach(function(st){
+      var n = st.key === "auto" ? (C ? C.coreSkillIds.length : 0) : collectorSkillIdsForSite(st.key).length;
+      html += '<button class="chip" data-csite="' + esc(st.key) + '" aria-pressed="' + (collectorState.site === st.key) + '" title="' + esc(st.desc || "") + '">' +
+        '<span class="dot" style="background:' + esc(st.color || "#9d8bff") + '"></span>' + esc((st.emoji ? st.emoji + " " : "") + st.label) + (n ? ' <span class="n">' + n + "</span>" : "") + "</button>";
+    });
+    el.innerHTML = html;
+  }
+  function collectorSkillHTML(s, coreSet, siteSet){
+    var on = collectorState.skills.has(s.id);
+    var g = siteGroupByName((s.sites || [])[0]);
+    return '<label class="cskill" data-on="' + (on ? "1" : "0") + '" data-cid="' + esc(s.id) + '">' +
+      '<input type="checkbox" data-cskill="' + esc(s.id) + '"' + (on ? " checked" : "") + ' />' +
+      '<span><span class="cs-t">' + esc(s.title) + '</span><span class="cs-m">' + esc((g ? (g.emoji ? g.emoji + " " : "") + g.name : "범용") + " · " + s.category + (coreSet[s.id] ? " · 핵심" : (siteSet[s.id] ? " · 이 사이트" : ""))) + "</span></span>" +
+    "</label>";
+  }
+  function renderCollectorSkills(){
+    var box = $("#collectorSkills");
+    if(!box) return;
+    var list = allSkills();
+    var coreSet = {}, siteSet = {};
+    collectorCoreIds().forEach(function(id){ coreSet[id] = true; });
+    collectorSkillIdsForSite(collectorState.site).forEach(function(id){ siteSet[id] = true; });
+    var visible = list.filter(function(s){
+      if(collectorState.showAll) return true;
+      return coreSet[s.id] || siteSet[s.id] || collectorState.skills.has(s.id);
+    });
+    visible.sort(function(a, b){
+      var sa = collectorState.skills.has(a.id) ? 0 : 1, sb = collectorState.skills.has(b.id) ? 0 : 1;
+      return sa - sb;
+    });
+    box.innerHTML = visible.map(function(s){ return collectorSkillHTML(s, coreSet, siteSet); }).join("") || '<div class="cnote">표시할 스킬이 없어요</div>';
+    $("#collectorSkillCount").textContent = collectorState.skills.size;
+    $("#collectorSkillTotal").textContent = list.length;
+    var allBtn = $("#collectorAll");
+    if(allBtn) allBtn.textContent = "전체 " + list.length + "개";
+    var saBtn = $("#collectorShowAll");
+    if(saBtn){
+      saBtn.setAttribute("aria-pressed", collectorState.showAll ? "true" : "false");
+      saBtn.textContent = collectorState.showAll ? "추천만 보기" : "전체 목록 보기";
+    }
+  }
+  function buildCollectorConfig(){
+    var C = window.AI_ATELIER_COLLECTOR;
+    if(!C) return null;
+    var sites = collectorSites();
+    var site = collectorSiteByKey(collectorState.site) || sites[0];
+    var skills = allSkills().filter(function(s){ return collectorState.skills.has(s.id); }).map(function(s){
+      return { id: s.id, title: s.title, category: s.category, sites: s.sites || [], rules: s.solutionRules || [] };
+    });
+    var label = site.key === "auto" ? "자동 매칭" : site.label;
+    return {
+      version: C.version || "1.0.0",
+      generatedAt: new Date().toISOString(),
+      name: "AI 아틀리에 만능 수집기",
+      preset: site.key,
+      siteLabel: label,
+      description: "지금까지 모은 스킬을 합친 만능 수집기 + 페이지 전체 진단 · " + label,
+      matchPatterns: (site.match && site.match.length) ? site.match.slice() : ["*://*/*"],
+      options: { autoScroll: !!collectorState.autoScroll, imageWait: 2200 },
+      selectedSkills: skills,
+      siteRules: sites,
+      diagnosis: null
+    };
+  }
+  function renderCollectorPreview(){
+    var C = window.AI_ATELIER_COLLECTOR;
+    var meta = $("#collectorMeta");
+    if(!C){
+      if(meta) meta.textContent = "data/collector.js 를 불러오지 못했어요. 파일을 확인한 뒤 새로고침해 주세요.";
+      return;
+    }
+    var cfg = buildCollectorConfig();
+    var code = C.build(cfg);
+    collectorState.code = code;
+    var file = "ai-collector-" + collectorState.site + ".user.js";
+    collectorState.fileName = file;
+    var lines = code.split("\n").length;
+    var kb = Math.round(code.length / 1024);
+    var pre = $("#collectorPreview");
+    if(pre) pre.textContent = code;
+    $("#collectorFileName").textContent = file;
+    if(meta) meta.textContent = cfg.siteLabel + " 프리셋 · 사이트 규칙 " + (C.sites ? C.sites.length : 0) + "개 · 내장 스킬 " + cfg.selectedSkills.length + "개 · " + lines.toLocaleString() + "줄 · 약 " + kb + "KB · @match " + cfg.matchPatterns.join(", ");
+    $("#collectorStatSkills").textContent = cfg.selectedSkills.length;
+    $("#collectorStatRules").textContent = C.sites ? C.sites.length : 0;
+    $("#collectorStatLines").textContent = lines.toLocaleString();
+    $("#collectorStatSize").textContent = kb + "KB";
+    $("#collectorStatMatch").textContent = cfg.matchPatterns.join(", ").replace("*://", "");
+    $("#statCollectorSkills").textContent = cfg.selectedSkills.length;
+    $("#statCollectorLines").textContent = lines.toLocaleString();
+    if($("#heroCollectorSites")) $("#heroCollectorSites").textContent = C.sites ? C.sites.length : 0;
+    if($("#heroCollectorSkills")) $("#heroCollectorSkills").textContent = cfg.selectedSkills.length;
+    var site = collectorSiteByKey(collectorState.site) || collectorSites()[0];
+    var desc = $("#collectorSiteDesc");
+    if(desc && site){
+      var g = siteGroupByKey(site.key);
+      desc.innerHTML = "<b>" + esc((site.emoji || "") + " " + site.label) + "</b> · " + esc(site.desc || "") + (g ? " · 이 사이트 관련 스킬 <b>" + collectorSkillIdsForSite(site.key).length + "개</b>" : "") + " · @match <code>" + esc((site.match || []).join(", ")) + "</code>";
+    }
+  }
+  function renderCollectorAll(){
+    if(!window.AI_ATELIER_COLLECTOR){
+      var meta = $("#collectorMeta");
+      if(meta) meta.textContent = "data/collector.js 를 불러오지 못했어요. 파일을 확인한 뒤 새로고침해 주세요.";
+      return;
+    }
+    if(!collectorState.skills.size && allSkills().length) initCollectorSkills();
+    renderCollectorSiteChips();
+    renderCollectorSkills();
+    renderCollectorPreview();
+  }
+  function initCollectorUI(){
+    var siteBox = $("#collectorSiteChips");
+    if(siteBox) siteBox.addEventListener("click", function(ev){
+      var b = ev.target.closest(".chip");
+      if(!b) return;
+      setCollectorSite(b.getAttribute("data-csite") || "auto", true);
+    });
+    var skillBox = $("#collectorSkills");
+    if(skillBox) skillBox.addEventListener("change", function(ev){
+      var cb = ev.target.closest("input[data-cskill]");
+      if(!cb) return;
+      var id = cb.getAttribute("data-cskill");
+      if(cb.checked) collectorState.skills.add(id); else collectorState.skills.delete(id);
+      var lab = cb.closest(".cskill");
+      if(lab) lab.setAttribute("data-on", cb.checked ? "1" : "0");
+      $("#collectorSkillCount").textContent = collectorState.skills.size;
+      $("#statCollectorSkills").textContent = collectorState.skills.size;
+      renderCollectorPreview();
+    });
+    var optScroll = $("#optAutoScroll");
+    if(optScroll) optScroll.addEventListener("change", function(){ collectorState.autoScroll = !!optScroll.checked; renderCollectorPreview(); });
+    var coreBtn = $("#collectorCore");
+    if(coreBtn) coreBtn.addEventListener("click", function(){ collectorState.skills = new Set(); collectorCoreIds().forEach(function(id){ if(byId(id)) collectorState.skills.add(id); }); renderCollectorSkills(); renderCollectorPreview(); toast("핵심 수집·진단 스킬 " + collectorState.skills.size + "개만 남겼어요"); });
+    var siteBtn = $("#collectorSiteSkills");
+    if(siteBtn) siteBtn.addEventListener("click", function(){
+      var ids = collectorSkillIdsForSite(collectorState.site);
+      if(!ids.length){ toast("이 프리셋에 연결된 사이트 스킬이 없어요", true); return; }
+      ids.forEach(function(id){ if(byId(id)) collectorState.skills.add(id); });
+      renderCollectorSkills(); renderCollectorPreview(); toast("이 사이트 스킬 " + ids.length + "개를 추가했어요");
+    });
+    var allBtn = $("#collectorAll");
+    if(allBtn) allBtn.addEventListener("click", function(){ collectorState.skills = new Set(allSkills().map(function(s){ return s.id; })); renderCollectorSkills(); renderCollectorPreview(); toast("스킬 " + collectorState.skills.size + "개를 모두 넣었어요"); });
+    var noneBtn = $("#collectorNone");
+    if(noneBtn) noneBtn.addEventListener("click", function(){ collectorState.skills = new Set(); renderCollectorSkills(); renderCollectorPreview(); toast("내장할 스킬을 모두 비웠어요"); });
+    var showAllBtn = $("#collectorShowAll");
+    if(showAllBtn) showAllBtn.addEventListener("click", function(){ collectorState.showAll = !collectorState.showAll; renderCollectorSkills(); });
+    var refreshBtn = $("#collectorRefresh");
+    if(refreshBtn) refreshBtn.addEventListener("click", function(){ renderCollectorAll(); toast("스크립트를 다시 만들었어요"); });
+    var copyBtn = $("#collectorCopy");
+    if(copyBtn) copyBtn.addEventListener("click", function(){
+      if(!collectorState.code) renderCollectorPreview();
+      var base = copyBtn.textContent;
+      copyText(collectorState.code || "").then(function(ok){
+        if(ok){ copyBtn.classList.add("done"); copyBtn.textContent = "✓ 복사됨"; setTimeout(function(){ copyBtn.classList.remove("done"); copyBtn.textContent = base; }, 1600); toast(".user.js 코드를 복사했어요 · 탬퍼몽키 새 스크립트에 붙여넣기"); }
+        else toast("복사가 막혔어요 · 미리보기에서 직접 선택해 주세요", true);
+      });
+    });
+    var dlBtn = $("#collectorDownload");
+    if(dlBtn) dlBtn.addEventListener("click", function(){
+      if(!collectorState.code) renderCollectorPreview();
+      var ok = download(collectorState.fileName || "ai-collector.user.js", collectorState.code || "", "text/javascript;charset=utf-8");
+      toast(ok ? (collectorState.fileName || "ai-collector.user.js") + " 파일을 저장했어요" : "저장에 실패했어요", !ok);
+    });
+  }
+
   /* ── 시작 ── */
   loadLocal();
+  try{
+    var _view = readLS(LS_VIEW, null);
+    if(_view && typeof _view === "object"){
+      if(_view.sort === "site") state.sort = "site";
+      if(typeof _view.site === "string" && (_view.site === "all" || siteGroupByName(_view.site))) state.site = _view.site;
+    }
+  }catch(e){}
   $("#tabNStyles").textContent = customStyles.length;
   renderStyleChips();
+  renderSortChips();
+  initCollectorUI();
 
   Promise.all([
     fetchSkills().then(function(data){
       BASE = {
         skills: (data.skills || []).map(normalizeSkill),
         categories: data.categories && data.categories.length ? data.categories : CATS.slice(),
-        meta: { generatedAt: data.generatedAt, source: data.source, totalChats: data.totalChats }
+        meta: { generatedAt: data.generatedAt, source: data.source, totalChats: data.totalChats },
+        siteGroups: Array.isArray(data.siteGroups) ? data.siteGroups : []
       };
+      if(BASE.siteGroups.length) SITE_GROUPS = BASE.siteGroups;
+      if(state.site !== "all" && !siteGroupByName(state.site)) state.site = "all";
       if(BASE.skills.length){
         $("#heroChatStat").textContent = data.totalChats || BASE.meta.totalChats || "27";
         BASE.categories.forEach(function(c){ if(CATS.indexOf(c) === -1) CATS.push(c); });
         $("#loadInfo").textContent = "스킬 " + BASE.skills.length + " · 화풍 " + BASE_STYLES.styles.length;
-        renderChips(); renderTags(); render();
+        renderChips(); renderTags(); renderSiteChips(); renderSortChips(); render();
       }else{
         render();
       }
@@ -2186,11 +2807,15 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
       custom: customs.length,
       styles: allStyles().length,
       baseStyles: BASE_STYLES.styles.length,
-      customStyles: customStyles.length
+      customStyles: customStyles.length,
+      sites: SITE_GROUPS.length,
+      collector: !!window.AI_ATELIER_COLLECTOR
     };
     $("#loadInfo").textContent = "스킬 " + allSkills().length + " · 화풍 " + allStyles().length;
     renderPipeChips();
     renderPipelines();
+    if(collectorState.skills.size === 0) initCollectorSkills();
+    renderCollectorAll();
   }).catch(function(err){
     console.error("[AI Atelier] 데이터 로드 실패", err);
     $("#loadInfo").textContent = "데이터 로드 실패";
