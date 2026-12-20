@@ -949,6 +949,8 @@ SKILL_SITES = {
     "gh-web-hidden-dotfolder": ["GitHub"],
     "review-template-honesty": ["범용 / 웹 자동화", "Naver", "Tumblbug"],
     "japanese-name-slogan": ["범용 / 웹 자동화"],
+    "verify-numbers-names-sources": ["범용 / 웹 자동화"],
+    "cross-check-other-ai": ["범용 / 웹 자동화"],
 }
 
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b0b10" />
 <title>AI Atelier · AI 스킬 아틀리에 + 화풍 도감</title>
-<meta name="description" content="AI Atelier — 클로드 대화 52개에서 뽑은 88개의 AI 스킬과, 예시 이미지·분위기 태그·복붙용 영문 프롬프트로 정리한 화풍 도감." />
+<meta name="description" content="AI Atelier — 클로드 대화 52개와 본인 메일 실전 지식에서 뽑은 90개의 AI 스킬과, 예시 이미지·분위기 태그·복붙용 영문 프롬프트로 정리한 화풍 도감." />
 <style>
   :root{
     color-scheme: dark;
@@ -877,12 +877,12 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
   <div class="wrap">
   <section class="hero" id="heroSkills">
     <div class="lead">
-      <h2>실전에서 막혔던 지점을 규칙으로 바꿔 둔 스킬 <span id="heroTitleCount">88</span>개</h2>
-      <p>클로드 두 계정에서 작업한 대화 <b>52개</b>에서 뽑은 재사용 스킬이에요. 각 카드의 <b>AI 프롬프트</b>를 복사해 다음 대화에 붙여 넣으면 같은 시행착오를 건너뛸 수 있어요. ★로 즐겨찾기, <b>SKILL.md</b>로 바로 내려받기.</p>
+      <h2>실전에서 막혔던 지점을 규칙으로 바꿔 둔 스킬 <span id="heroTitleCount">90</span>개</h2>
+      <p>클로드 두 계정에서 작업한 대화 <b>52개</b>와 본인 메일로 받은 실전 지식에서 뽑은 재사용 스킬이에요. 각 카드의 <b>AI 프롬프트</b>를 복사해 다음 대화에 붙여 넣으면 같은 시행착오를 건너뛸 수 있어요. ★로 즐겨찾기, <b>SKILL.md</b>로 바로 내려받기.</p>
     </div>
     <div class="stats">
-      <div class="stat"><b id="heroSkillStat">88</b><span>스킬</span></div>
-      <div class="stat"><b id="heroCatStat">7</b><span>카테고리</span></div>
+      <div class="stat"><b id="heroSkillStat">90</b><span>스킬</span></div>
+      <div class="stat"><b id="heroCatStat">8</b><span>카테고리</span></div>
       <div class="stat"><b id="heroChatStat">52</b><span>원본 대화</span></div>
     </div>
   </section>
@@ -952,7 +952,7 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
           <div class="cbtns">
             <button class="cbtn" id="collectorCore" type="button">핵심만</button>
             <button class="cbtn" id="collectorSiteSkills" type="button">이 사이트 스킬</button>
-            <button class="cbtn" id="collectorAll" type="button">전체 88개</button>
+            <button class="cbtn" id="collectorAll" type="button">전체 90개</button>
             <button class="cbtn" id="collectorNone" type="button">비우기</button>
             <button class="cbtn" id="collectorShowAll" type="button" aria-pressed="false">전체 목록 보기</button>
           </div>
@@ -1070,7 +1070,7 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
   var LS_CUSTOM = "aiAtelier.customSkills.v1";
   var LS_SFAV = "aiAtelier.styleFavs.v1";
   var LS_SCUSTOM = "aiAtelier.customStyles.v1";
-  var CATS = ["탬퍼몽키","크롤링·자동화","웹앱·UI","GitHub·배포","옵시디언·노션","Windows·CLI","글쓰기·번역"];
+  var CATS = ["탬퍼몽키","크롤링·자동화","웹앱·UI","GitHub·배포","옵시디언·노션","Windows·CLI","글쓰기·번역","AI 활용·검증"];
   var STYLE_CATS = ["3D·실사","2D·웹툰","일러스트","레트로·픽셀","그래픽·포스터"];
 
   var BASE = { skills: [], categories: CATS.slice(), meta: {}, siteGroups: [] };
@@ -1140,7 +1140,7 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
   }
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
-  function catDot(cat){ return "#" + ({"탬퍼몽키":"f4a86b","웹앱·UI":"7cc4ff","옵시디언·노션":"c3b8f8","Windows·CLI":"6fe3c2","크롤링·자동화":"ff9fce","GitHub·배포":"a6e08b","글쓰기·번역":"e8b07c"}[cat] || "9d8bff"); }
+  function catDot(cat){ return "#" + ({"탬퍼몽키":"f4a86b","웹앱·UI":"7cc4ff","옵시디언·노션":"c3b8f8","Windows·CLI":"6fe3c2","크롤링·자동화":"ff9fce","GitHub·배포":"a6e08b","글쓰기·번역":"e8b07c","AI 활용·검증":"ffd166"}[cat] || "9d8bff"); }
   function styleDot(cat){ return "#" + ({"3D·실사":"7cc4ff","2D·웹툰":"ff9fce","일러스트":"c3b8f8","레트로·픽셀":"6fe3c2","그래픽·포스터":"f4a86b"}[cat] || "9d8bff"); }
 
   /* ── 데이터 로드: fetch → 실패 시 data/*.js 폴백 ── */
